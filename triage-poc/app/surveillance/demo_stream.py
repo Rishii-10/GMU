@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import random
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from typing import Optional
 
-from app.disease_classifier import severity_for_disease
+from app.disease_kb import DiseaseKB
 from app.routing.demo_facilities import VILLAGES
+from app.schemas import ClassificationLabel
 from app.surveillance.schemas import SurveillanceCase
 
 # Endemic background: routine complaints that should NOT trigger an alert.
@@ -32,12 +34,19 @@ _OUTBREAK_WEEKS = 1                     # spike concentrated in the current week
 _OUTBREAK_CASES_PER_WEEK = (9, 13)     # vs an endemic ~0-1 of this disease/village/week
 
 
+@lru_cache(maxsize=1)
+def _severity_table() -> dict[str, str]:
+    # Read from the data file directly: the surveillance agent depends on none
+    # of the decision logic (paper §4.5), so not on app.disease_classifier.
+    return DiseaseKB.load().severity_by_disease
+
+
 def _case(area: str, disease: str, when: datetime, age_months: int) -> SurveillanceCase:
     return SurveillanceCase(
         area=area,
         disease=disease,
         symptom_tokens=[],
-        severity=severity_for_disease(disease),
+        severity=ClassificationLabel(_severity_table().get(disease, "MODERATE")),
         age_months=age_months,
         recorded_at=when,
         language="en",

@@ -362,18 +362,18 @@ class ClassificationResult(BaseModel):
     )
     abstention_triggered: bool = Field(
         default=False,
-        description="True when the reject-option check fired and forced INCOMPLETE_ASSESSMENT.",
+        description="True when the conformal gate abstained (set too wide or empty); the label is then the worst case in the set, or INCOMPLETE_ASSESSMENT when no symptom could be classified.",
     )
 
     # Conformal Prediction prediction set (populated on the adult/dataset path when
     # CP gate returns set_size > 1 — i.e. the engine is uncertain between multiple
     # diseases). Non-empty here means "adaptive follow-up loop should ask a
-    # discriminating question." Empty means either confident (size=1) or fully
-    # abstained (size≥4, refer up without further questioning).
+    # discriminating question." Empty when confident (the one condition is in
+    # probable_disease) or when the adult path did not run.
     prediction_set: list[str] = Field(
         default_factory=list,
         description="CP prediction set: diseases the true diagnosis is formally "
-                    "guaranteed to be in (≥95% coverage). Size>1 triggers follow-up.",
+                    "guaranteed to be in (≥90% coverage at α=0.10; approximate once denials are added). Size>1 triggers follow-up.",
     )
 
     # Deferral to the health worker (set by agent1_extraction.finalize_after_followup

@@ -1,5 +1,7 @@
 # Beyond Triage / Rural Health Triage POC
 
+> **Outdated (2026-11-23):** parts of this document no longer match the code. The current, verified description is [`CODEBASE_CONTEXT.md`](../CODEBASE_CONTEXT.md) at the repo root.
+
 Status: **main workflow complete** -- Rules Engine + Agent 1 (extraction,
 follow-up, disambiguation) + Routing Agent (Agent 3), all-ages coverage via
 a dataset-driven disease classifier alongside the pediatric IMNCI engine.

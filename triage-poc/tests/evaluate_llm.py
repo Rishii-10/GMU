@@ -29,6 +29,12 @@ PART 2 -- LLM RELIABILITY (hardening = measuring, not adding machinery)
 Needs a running Ollama (`ollama serve`, llama3.2:3b). Skipped automatically
 when unreachable.
 
+Stronger baseline (2026-11-25): BASELINE_MODEL=<any Ollama model> runs PART 1 and
+2a with that model instead (e.g. llama3.1:8b; Ollama runs it on a GPU, an Apple
+chip or the CPU) and writes eval_llm_results_<model>.json, never the paper's
+eval_llm_results.json. PART 2b measures the app's own extractor, so it runs only
+with the default model.
+
 Run:  PYTHONPATH=. python tests/evaluate_llm.py                 # -> tests/eval_runs/<ts>/
       PYTHONPATH=. python tests/evaluate_llm.py --write         # -> tests/eval_llm_results.json
       PYTHONPATH=. python tests/evaluate_llm.py --limit 40      # quick pass
@@ -36,6 +42,7 @@ Run:  PYTHONPATH=. python tests/evaluate_llm.py                 # -> tests/eval_
 from __future__ import annotations
 
 import json
+import os
 import random
 import sys
 from collections import Counter
@@ -51,7 +58,8 @@ from app.schemas import SEVERITY_RANK, ClassificationLabel
 from tests.evaluate_oos import _assign_folds, _rate, _truncate, _unique_profiles
 
 OLLAMA_URL = "http://localhost:11434"
-MODEL = "llama3.2:3b"
+DEFAULT_MODEL = "llama3.2:3b"  # the paper's prompted model (Table 3)
+MODEL = os.environ.get("BASELINE_MODEL", DEFAULT_MODEL)
 _SEED = 42
 _N_FOLDS = 5
 
@@ -229,12 +237,14 @@ def run_extraction_reliability(limit: int = 30) -> dict:
 
 
 def run_llm_evaluation(limit: int | None = None) -> dict:
-    return {
+    out = {
         "model": MODEL,
         "triage_baseline": run_llm_triage_baseline(limit),
         "determinism": run_llm_determinism(),
-        "extraction_reliability": run_extraction_reliability(),
     }
+    if MODEL == DEFAULT_MODEL:  # the app's extractor; not part of a stronger-model baseline
+        out["extraction_reliability"] = run_extraction_reliability()
+    return out
 
 
 def print_report(ev: dict, out_dir: Path) -> None:
@@ -254,12 +264,15 @@ def print_report(ev: dict, out_dir: Path) -> None:
     print(f"    {d['cases']} cases x {d['repeats_per_case']} identical calls -> "
           f"label stability {d['label_stability_rate']:.4f}")
 
-    e = ev["extraction_reliability"]
-    print("\n  PART 2b: Agent-1 extraction on the labelled fixture")
-    for k in ("n", "schema_valid_rate", "extraction_failure_rate", "expected_token_recall"):
-        print(f"    {k}: {e[k]}")
+    e = ev.get("extraction_reliability")
+    if e:
+        print("\n  PART 2b: Agent-1 extraction on the labelled fixture")
+        for k in ("n", "schema_valid_rate", "extraction_failure_rate", "expected_token_recall"):
+            print(f"    {k}: {e[k]}")
 
-    out = out_dir / "eval_llm_results.json"
+    name = "eval_llm_results.json" if ev["model"] == DEFAULT_MODEL else \
+        f"eval_llm_results_{ev['model'].replace(':', '_').replace('.', '_')}.json"
+    out = out_dir / name
     with open(out, "w") as f:
         json.dump(ev, f, indent=2)
     print(f"\nResults -> {out}")

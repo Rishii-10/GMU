@@ -59,7 +59,7 @@ def services_for_outbreak(disease: str, dominant_age_band: Optional[str]) -> lis
 class SurveillanceTools:
     """Bound tool set. Dependencies are injected so tests and deployments can
     swap them: the case stream, the facility network, the messaging provider,
-    the persistent state, and a village -> coordinates lookup."""
+    the persistent state, a village -> coordinates lookup, and the contact list."""
 
     def __init__(
         self,
@@ -67,6 +67,7 @@ class SurveillanceTools:
         facility_db: Optional[FacilityDB] = None,
         messenger: Optional[MessagingProvider] = None,
         coords_for: Optional[Callable[[str], Optional[tuple[float, float]]]] = None,
+        contacts: Optional[Callable[[str, tuple[str, ...]], list[dict]]] = None,
     ):
         from app.routing.demo_facilities import VILLAGES, build_demo_facility_db
 
@@ -74,6 +75,7 @@ class SurveillanceTools:
         self.facility_db = facility_db or build_demo_facility_db()
         self.messenger = messenger or MockProvider()
         self.coords_for = coords_for or (lambda area: VILLAGES.get(area))
+        self.contacts = contacts or roster.contacts_for  # the demo roster unless a real one is given
 
     # -- tools ---------------------------------------------------------------------------
     def query_cases(self, cases: list[SurveillanceCase], area: str, disease: str, now: datetime) -> ToolCall:
@@ -126,7 +128,7 @@ class SurveillanceTools:
         roles = (roster.ROLE_ASHA, roster.ROLE_ANM) + (
             (roster.ROLE_DISTRICT_OFFICER,) if level == AlertLevel.ALERT else ()
         )
-        recipients = roster.contacts_for(area, roles)
+        recipients = self.contacts(area, roles)
         sent = []
         for c in recipients:
             ok = bool(self.messenger.send_message(c["phone"], message))

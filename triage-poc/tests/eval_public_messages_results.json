@@ -1,0 +1,1922 @@
+{
+  "n": 212,
+  "source": "gretelai/symptom_to_diagnosis test split (Hugging Face, Apache-2.0)",
+  "note": "messages written by people for a public dataset, English, no age; NOT caregiver messages; single pass, no follow-up; not a figure in the paper",
+  "extraction_failures": 2,
+  "extraction_timeouts": 1,
+  "n_urgent": 46,
+  "n_routine": 166,
+  "under_call_rate_urgent": 0.1087,
+  "under_call_rate_urgent_handover_ok": 0.1087,
+  "need_more_information_rate": 0.0047,
+  "over_call_rate_routine": 0.4518,
+  "exact_level_rate": 0.5472,
+  "true_disease_in_set_rate": 0.684,
+  "mean_symptoms_recognised": 4.35,
+  "rows": [
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 10,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "(vertigo) Paroymsal  Positional Vertigo",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 10,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Tuberculosis",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 15,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": null,
+      "in_set": false,
+      "tokens": 0
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 12,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Jaundice",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Jaundice",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": false,
+      "tokens": 5
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Chicken pox",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Osteoarthristis",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 6
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Urinary tract infection",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": false,
+      "tokens": 2
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "MODERATE",
+      "condition": "Chicken pox",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Jaundice",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "Jaundice",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Typhoid",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Chicken pox",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "GERD",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 2
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 4,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Chicken pox",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 4,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Migraine",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Diabetes",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": false,
+      "tokens": 5
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 7,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 10,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Jaundice",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Jaundice",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 8
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 8
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Tuberculosis",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 9
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Bronchial Asthma",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Psoriasis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "MODERATE",
+      "condition": "Hyperthyroidism",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 10,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypothyroidism",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 8
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hepatitis E",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Jaundice",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "Jaundice",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Chicken pox",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 6,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Typhoid",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 2
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Migraine",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 6
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Chicken pox",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 7
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 3,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 7,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 10,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 6,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Urinary tract infection",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 7
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 8
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 4,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 7,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "MILD",
+      "condition": "Psoriasis",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Urinary tract infection",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "MILD",
+      "condition": "Psoriasis",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Impetigo",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 11,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "MODERATE",
+      "condition": "Chicken pox",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Migraine",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Migraine",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 6
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 15,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 4,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Typhoid",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Psoriasis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Acne",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 5
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Chicken pox",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 6
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Tuberculosis",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Peptic ulcer diseae",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 6
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 4,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Diabetes",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 1
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 12,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "Typhoid",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Jaundice",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Jaundice",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 3,
+      "in_set": false,
+      "tokens": 5
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 8,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 5
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 19,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 4,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Malaria",
+      "truth": "MODERATE",
+      "label": "EMERGENCY",
+      "condition": "Malaria",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 8
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 6
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": null,
+      "in_set": false,
+      "tokens": 0
+    },
+    {
+      "disease": "Urinary tract infection",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Urinary tract infection",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Psoriasis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 9,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 5
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 4,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 5,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Typhoid",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Fungal infection",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 15,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Chicken pox",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Hyperthyroidism",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 7
+    },
+    {
+      "disease": "GERD",
+      "truth": "MODERATE",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 7,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Cervical spondylosis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Cervical spondylosis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 7,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Jaundice",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Jaundice",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Impetigo",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Pneumonia",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Hypertension",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hypertension",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "SEVERE",
+      "condition": "Common Cold",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Migraine",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 8
+    },
+    {
+      "disease": "Typhoid",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Typhoid",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Chicken pox",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Common Cold",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Diabetes",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Diabetes",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Migraine",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 2,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 5
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Hyperthyroidism",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Varicose veins",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Varicose veins",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 2
+    },
+    {
+      "disease": "Allergy",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Common Cold",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 3
+    },
+    {
+      "disease": "Jaundice",
+      "truth": "SEVERE",
+      "label": "EMERGENCY",
+      "condition": "Jaundice",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 7
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "UNCERTAIN_DIAGNOSIS",
+      "set_size": 4,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Arthritis",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Arthritis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Drug Reaction",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Peptic ulcer diseae",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Hypoglycemia",
+      "set_size": 2,
+      "in_set": false,
+      "tokens": 4
+    },
+    {
+      "disease": "Chicken pox",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "EMERGENCY_IN_WIDE_DIFFERENTIAL",
+      "set_size": 12,
+      "in_set": true,
+      "tokens": 3
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "SEVERE",
+      "condition": "Dengue",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Psoriasis",
+      "truth": "MILD",
+      "label": "MILD",
+      "condition": "Psoriasis",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 6
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "SEVERE",
+      "condition": "Pneumonia",
+      "set_size": 3,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Bronchial Asthma",
+      "truth": "MODERATE",
+      "label": "MODERATE",
+      "condition": "Bronchial Asthma",
+      "set_size": 0,
+      "in_set": true,
+      "tokens": 4
+    },
+    {
+      "disease": "Dengue",
+      "truth": "SEVERE",
+      "label": "MODERATE",
+      "condition": "Chicken pox",
+      "set_size": 0,
+      "in_set": false,
+      "tokens": 4
+    }
+  ]
+}

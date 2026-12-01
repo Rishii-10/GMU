@@ -29,7 +29,10 @@ from app.rules_engine import (
 
 
 def make_case(**kwargs) -> ExtractedCase:
-    defaults = dict(raw_symptom_text="test", age_months=8, danger_signs=DangerSigns())
+    # cough and diarrhoea reported absent unless a test sets them: an unreported
+    # axis is "not assessed", which now hands the child to the health worker (M6)
+    defaults = dict(raw_symptom_text="test", age_months=8, danger_signs=DangerSigns(),
+                    cough=CoughDifficultBreathing(present=False), diarrhea=DiarrheaAssessment(present=False))
     defaults.update(kwargs)
     return ExtractedCase(**defaults)
 
@@ -151,7 +154,9 @@ def test_one_severe_sign_alone_is_not_severe_dehydration():
 
 
 def test_some_dehydration_two_signs():
-    d = DiarrheaAssessment(present=True, restless_or_irritable=True, drinks_eagerly_thirsty=True)
+    d = DiarrheaAssessment(present=True, restless_or_irritable=True, drinks_eagerly_thirsty=True,
+                           sunken_eyes=False, drinks_poorly_or_not_able=False,
+                           skin_pinch_goes_back_very_slowly=False)  # severe tier ruled out
     case = make_case(danger_signs=ALL_DS_NEGATIVE, diarrhea=d)
     result = classify(case)
     assert result.label == ClassificationLabel.MODERATE

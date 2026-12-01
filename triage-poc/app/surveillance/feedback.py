@@ -7,9 +7,9 @@ about -- the surveillance agent does not just observe, it can improve triage.
 
 SHIPPED OFF BY DEFAULT. `SURVEILLANCE_FEEDBACK_ENABLED` gates whether the triage
 path consults these priors, so with the flag off the triage core and its tests
-are completely untouched. Turning it on is a single guarded multiply at one call
-site in the classifier; this module only computes the priors, it does not reach
-into triage itself.
+are completely untouched. No call site in the classifier is wired yet (turning
+it on would need one guarded multiply there); this module only computes the
+priors, it does not reach into triage itself.
 """
 from __future__ import annotations
 

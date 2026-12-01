@@ -121,7 +121,10 @@ class CaseStore:
         self.db_path = str(db_path)
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(self.db_path)
+        # check_same_thread=False: a store may be used from another thread than
+        # the one that opened it (Streamlit runs each page update on its own
+        # thread), as app/surveillance/state.py already allows.
+        self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self._conn.executescript(_SCHEMA)
         self._migrate_columns()
         self._conn.commit()

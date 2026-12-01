@@ -329,3 +329,13 @@ def test_ors_uses_coordinate_order_lon_lat(monkeypatch):
     # ORS expects [lon, lat] -- opposite of this codebase's (lat, lon) convention.
     assert captured["coordinates"][0] == [77.7667, 12.5333]
     assert captured["coordinates"][1] == [77.85, 12.60]
+
+
+@patch("requests.post")
+def test_ors_provider_falls_back_when_the_reply_is_not_json(mock_post):
+    def not_json():
+        raise ValueError("Expecting value")
+
+    mock_post.return_value = MagicMock(status_code=200, json=not_json, raise_for_status=lambda: None)
+    route_info = ORSProvider(api_key="fake-ors-key").get_route((12.5333, 77.7667), (12.60, 77.85))
+    assert route_info.provider == "mock_haversine"

@@ -22,7 +22,7 @@ Two selection strategies, applied based on the severity profile of the set:
 No LLM anywhere in this file. The selected `symptom_token` (a normalized
 dataset-vocabulary token like "radiating_pain") is handed to
 agent1_extraction.generate_followup_question_text(), which is the one place
-the Groq LLM does work in this pipeline: converting the raw token into a
+the LLM backend phrases the question (checked against the template) in this pipeline: converting the raw token into a
 natural-language question appropriate to the patient's language.
 """
 from __future__ import annotations

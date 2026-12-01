@@ -93,10 +93,11 @@
       "true_sev": "EMERGENCY",
       "pred_disease": "Heart attack",
       "pred_sev": "EMERGENCY",
-      "decision": "CONFIDENT",
-      "set_size": 1,
+      "decision": "UNCERTAIN",
+      "set_size": 2,
       "prediction_set": [
-        "Heart attack"
+        "Heart attack",
+        "Tuberculosis"
       ]
     },
     {
@@ -192,10 +193,11 @@
       "true_sev": "EMERGENCY",
       "pred_disease": "Heart attack",
       "pred_sev": "EMERGENCY",
-      "decision": "CONFIDENT",
-      "set_size": 1,
+      "decision": "UNCERTAIN",
+      "set_size": 2,
       "prediction_set": [
-        "Heart attack"
+        "Heart attack",
+        "Tuberculosis"
       ]
     },
     {
@@ -1132,9 +1134,9 @@
   "correct_disease": 98,
   "in_pred_set": 100,
   "abstained": 0,
-  "uncertain": 2,
-  "confident_correct": 98,
-  "confident_total": 98,
+  "uncertain": 4,
+  "confident_correct": 96,
+  "confident_total": 96,
   "binary": {
     "TP": 4,
     "FP": 0,

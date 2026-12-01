@@ -6,6 +6,8 @@
 > Grounded against the `9th-october` tree after Stages 0–6. Code is authoritative;
 > see `CODEBASE_CONTEXT.md` for the verified internals and `triage-poc/rule_engine_design_final.md`
 > for the primary design reference.
+> Numbers refreshed 2026-11-26 against the tracked `triage-poc/tests/eval_*_results.json`;
+> a figure with no saved source is marked (UNVERIFIED).
 
 ## 1. USP and scope-of-claims contract
 
@@ -63,12 +65,12 @@ paper is about: no single module decides safety alone.
 
 | Claim | Code mechanism | Evidence / metric |
 |---|---|---|
-| **(i) Robust extraction under language variation** | `agent1_extraction`: `symptoms` LIST contract + `_normalize_symptom_fields`; `_SYMPTOM_CLAUSE_SPLIT` code-mixed conjunctions (aur/और/…); D-SEV null-severity fix; terse-message safety net | `tests/test_extraction_coverage.py` (36). **Quantified (§3.4):** on the labelled Hindi/Hinglish/English fixture, schema-valid **100%**, expected-token recall **100%**, failure **0%** (was 86.7 / 80.0 / 13.3 — a single schema bug accounted for every failure). **End-to-end (§3.5):** token recall 96.2% on real code-mixed lay phrasings. |
-| **(ii) Safety-calibrated abstain** (CP non-vacuous) | `disease_classifier.classify_with_cp`: split conformal / LAC on the emergency-boosted NB posterior, α=0.10, q̂≈0.022 | `tests/test_cp_calibration.py` (7): q̂<1; set shrinks with evidence (6→3→2); posteriors non-degenerate; ECE≈0/Brier≈0.009 reported. |
+| **(i) Robust extraction under language variation** | `agent1_extraction`: `symptoms` LIST contract + `_normalize_symptom_fields`; `_SYMPTOM_CLAUSE_SPLIT` code-mixed conjunctions (aur/और/…); D-SEV null-severity fix; terse-message safety net | `tests/test_extraction_coverage.py` (36). **Quantified (§3.4):** on the labelled Hindi/Hinglish/English fixture, schema-valid **100%**, expected-token recall **100%**, failure **0%** (was 86.7 / 80.0 (both UNVERIFIED) / 13.3 — a single schema bug accounted for every failure). **End-to-end (§3.5):** token recall 95.4% on real code-mixed lay phrasings. |
+| **(ii) Safety-calibrated abstain** (CP non-vacuous) | `disease_classifier.classify_with_cp`: split conformal / LAC on the emergency-boosted NB posterior, α=0.10, q̂≈0.022 | `tests/test_cp_calibration.py` (7): q̂<1; set shrinks with evidence (6→3→2, UNVERIFIED); posteriors non-degenerate; ECE≈0/Brier≈0.009 reported (UNVERIFIED). |
 | **Does not miss emergencies** (under-triage bounded by α) | `rules_engine`: worst-case severity on UNCERTAIN/ABSTAIN-with-EMG/SEV; `_apply_danger_sign_override` across all adult CP decisions | `tests/test_safety_guardrail.py` (43, build-failing); **OOS short-message under-triage = 0.0 (0/142)**, vs **9.2%** for an independent NB top-1 baseline and **6.3%** when worst-case labelling is ablated (`evaluate_oos.py`, `test_eval_harness.py`). See §3.1 — this is a *design guarantee*, not an empirical discovery. |
-| **Asks, not guesses** (uncertainty → a relevant question) | `followup_question_selector`: `_relevant_tokens` + `_NOT_CALLER_ASKABLE`; real CP posteriors (not a uniform prior); `agent1_extraction` Flow C loop with denials recorded | **Quantified in §3.3** — absence-aware, the loop resolves **74.8%** of uncertain cases in 2.15 questions and cuts over-triage 21.6% → 5.6%, beating random (58.3%) and frequency (42.7%). Question quality: generic fallback phrasing **53.6% → 0%**, unanswerable tokens selected **→ 0** (`test_followup_question_quality.py`). |
+| **Asks, not guesses** (uncertainty → a relevant question) | `followup_question_selector`: `_relevant_tokens` + `_NOT_CALLER_ASKABLE`; real CP posteriors (not a uniform prior); `agent1_extraction` Flow C loop with denials recorded | **Quantified in §3.3** — absence-aware, the loop resolves **74.8%** of uncertain cases in 2.15 questions and cuts over-triage 21.6% → 5.6%, beating random (58.3%) and frequency (42.7%). The shipped code resolves **83.1%** in 1.93 questions and cuts over-triage 17.9% → 4.9% (`eval_followup_production_results.json`). Question quality: generic fallback phrasing **53.6% → 0%**, unanswerable tokens selected **→ 0** (`test_followup_question_quality.py`). |
 | **(iii) Urgency prioritization** | `emergency_scorer` AHP: within-tier ESI prioritizer (not a label); weights, λmax and CR **derived from the pairwise matrix at import** (`_derive_ahp_weights`, power iteration) rather than transcribed | `tests/test_cp_ahp_adaptive.py`: weights equal the principal eigenvector; CR = **0.0198** computed (the previously quoted 0.0205 was not reproducible); CR < 0.10 enforced at import. **Now measured (§3.6):** within-tier pair discrimination **0.659** over 1025 cases, so AHP carries information the tier does not; danger sign always → ESI-1. No clinical-correctness claim. |
-| **(iv) Resource-aware routing** | `routing/router.route`: eligibility filter + haversine scoring | **Now measured (§3.6):** **1.000** optimality vs exhaustive brute force over all 5 villages × 2 urgency levels; EMERGENCY eligibility and URGENT open-hours respected 1.000; mean ETA 12.0 min. Scope: 10-facility synthetic network, mock distance provider. |
+| **(iv) Resource-aware routing** | `routing/router.route`: eligibility filter + haversine scoring | **Now measured (§3.6):** **1.000** optimality vs exhaustive brute force over all 5 villages × 2 urgency levels; EMERGENCY eligibility and URGENT open-hours respected 1.000; mean ETA 13.1 min. Scope: 10-facility synthetic network, mock distance provider (real road routing, added later behind `SERVICES_MODE=real`, is not evaluated). |
 | **Robust to which symptoms get mentioned** | bag-of-token scoring + worst-case set labelling | OOS **subset robustness = 86.6%** over 277 profiles (`evaluate_oos.py`): two different 2–4 symptom subsets of the same patient agree on the tier. Honest, imperfect, and therefore informative. |
 | **Safe doctor handoff** | `routing/report._dataset_diagnosis_is_primary` gates the dataset dx | `tests/test_stage4_followup_ahp_report.py`: convulsing-infant report omits "Cervical spondylosis / heating pad". |
 
@@ -77,7 +79,8 @@ legacy in-sample scripts (`evaluate_{100_cases,balanced,1000}.py`) scoring full
 symptom rows drawn from the very data the Naive Bayes was fit on, so a perfect
 score is a property of the setup rather than of the system. Those scripts are
 retained **only as regression tests for pipeline wiring**. Every number the paper
-quotes comes from `evaluate_oos.py`.
+quotes comes from the held-out harnesses (`evaluate_oos.py` and the others
+mapped in `triage-poc/paper_results.py`).
 
 ## 3.1 The under-triage result is a guarantee, not a measurement
 
@@ -199,30 +202,34 @@ evaluated deterministically.
 
 | scoring | policy | resolved | mean Q | set before → after | resolved correctly | under | over |
 |---|---|---|---|---|---|---|---|
-| present-only | **selector** | 0.204 | 2.69 | 4.33 → 3.31 | 0.204 | 0.000 | 0.216 |
-| present-only | frequency | 0.107 | 2.97 | 4.33 → 3.36 | 0.068 | 0.007 | 0.191 |
+| present-only | **selector** | 0.194 | 2.71 | 4.33 → 3.30 | 0.194 | 0.000 | 0.216 |
+| present-only | frequency | 0.097 | 2.97 | 4.33 → 3.37 | 0.058 | 0.007 | 0.191 |
 | present-only | random | **0.291** | 2.68 | 4.33 → 3.43 | 0.272 | 0.000 | 0.142 |
 | **absence-aware (shipped)** | **selector** | **0.748** | 2.15 | 4.33 → **1.67** | **0.670** | 0.021 | **0.056** |
 | absence-aware | frequency | 0.427 | 2.62 | 4.33 → 1.97 | 0.340 | 0.007 | 0.105 |
 | absence-aware | random | 0.583 | 2.45 | 4.33 → 1.94 | 0.544 | 0.007 | 0.086 |
+| absence-aware, **shipped code** (own per-fold classifier + calibration) | selector | 0.831 | 1.93 | 4.47 → 1.48 | 0.675 | 0.049 | 0.049 |
 
 This is the paper's most interesting result, and it is a two-part finding:
 
-1. **Under present-only scoring the clever selector loses to random** (0.204 vs
+1. **Under present-only scoring the clever selector loses to random** (0.194 vs
    0.291 resolved). The cause is a genuine design inconsistency: the
    information-gain objective explicitly models `P(absent)`, but the Naive
    Bayes scored *present* tokens only, so a "no" taught the classifier nothing.
    Half the information each question was selected to obtain was discarded, and
    the optimisation was wasted.
 2. **Make a "no" informative and the selector dominates.** A Laplace-smoothed
-   Bernoulli absence term raises resolution **0.204 → 0.748** (3.7×), correct
-   resolution 0.204 → 0.670 (3.3×), cuts questions 2.69 → 2.15, and the
+   Bernoulli absence term raises resolution **0.194 → 0.748** (3.8×), correct
+   resolution 0.194 → 0.670 (3.4×), cuts questions 2.71 → 2.15, and the
    selector now beats both random (0.583) and frequency (0.427).
 
 The loop's triage effect is a favourable trade: over-triage falls **21.6% →
 5.6%** because resolved cases no longer need worst-case escalation, at the cost
 of 2.1% under-triage (still within the α bound), with the truth retained in the
-prediction set 97.4% of the time.
+prediction set 97.4% of the time. In the shipped code (last row; 83 cases start
+uncertain, not 103) over-triage falls 17.9% → 4.9% and under-triage goes
+2.1% → 4.9%, still within the bound; 16.9% of uncertain cases are deferred to
+the health worker.
 
 **This is the shipped configuration, not a variant.** Absence-aware scoring is
 in production: `ExtractedCase.absent_symptom_tokens` is populated by
@@ -247,7 +254,7 @@ supports, i.e. it conditions on the differential the patient's actual symptoms
 imply. A "no" can then only narrow or re-rank, never introduce an unsupported
 disease and never escalate the tier — properties asserted in
 `tests/test_absence_evidence.py`. It also *improved* the metrics over the
-unrestricted version (resolution 0.718 → 0.748, final set 1.97 → 1.67).
+unrestricted version (resolution 0.718 → 0.748, final set 1.97 (UNVERIFIED) → 1.67).
 
 Worth stating plainly in the paper: the naive version would have passed a
 casual review, because its aggregate numbers looked good. Only a monotonicity
@@ -276,8 +283,8 @@ text — so the difference is attributable to extraction alone.
 
 | rendering | n | token recall | exact match | under-triage | agreement w/ oracle | extraction cost (over-triage) |
 |---|---|---|---|---|---|---|
-| canonical (ceiling) | 304 | 99.3% | 98.0% | **0.000** | 99.7% | −0.006 |
-| **lay (real code-mixed)** | 83 | **96.2%** | 89.2% | **0.000** | **97.6%** | **+0.053** |
+| canonical (ceiling) | 304 | 99.1% | 98.0% | **0.000** | 99.0% | −0.006 |
+| **lay (real code-mixed)** | 83 | **95.4%** | 89.2% | **0.000** | **97.6%** | **0.000** |
 
 In `lay` mode every symptom is replaced by a real caregiver phrasing from the
 project's pre-existing labelled fixture, rotated across English, Hindi
@@ -285,14 +292,16 @@ project's pre-existing labelled fixture, rotated across English, Hindi
 lacking a labelled phrasing are skipped, never back-filled with the canonical
 token.
 
-**The headline: under-triage is 0.000 end-to-end in both modes.** The α-bound
+**The headline: before follow-up, under-triage is 0.000 end-to-end in both modes.** The α-bound
 survives real extraction through code-mixed lay language; what extraction costs
-is precision (+5.3 points of over-triage, 2.4% label disagreement).
+is 2.4% label disagreement on the lay rows, with no added over-triage (0.000).
+With simulated follow-up answers (thresholds fitted on training folds),
+under-/over-triage are 0.035 / 0.086 (canonical) and 0.078 / 0.368 (lay).
 
 > **Read the delta, not the absolute rate.** The lay subsample is selected by
-> fixture coverage rather than at random, so its absolute over-triage (0.842) is
+> fixture coverage rather than at random, so its absolute over-triage (0.790) is
 > dominated by whichever diseases have labelled phrasings — the oracle on those
-> identical rows is already 0.789. The harness emits
+> identical rows is already 0.790. The harness emits
 > `sample_is_representative` and `comparison_rule` to prevent that figure being
 > quoted across modes.
 
@@ -320,17 +329,18 @@ no ground-truth dispatch order.
 | EMERGENCY eligibility respected | **1.000** |
 | URGENT open-hours respected | **1.000** |
 | No eligible facility found | 0.000 |
-| ETA mean / max | 12.0 / 36.8 min |
+| ETA mean / max | 13.1 / 36.8 min |
 
 Scope: a 10-facility synthetic network with a mock haversine provider. This
-evaluates the routing *logic*, not real-world travel.
+evaluates the routing *logic*, not real-world travel. Real road routing
+(OpenRouteService, `SERVICES_MODE=real`) was added later and is not evaluated.
 
 ## 3.7 Robustness and reply handling (`tests/evaluate_robustness.py`)
 
 | metric | result |
 |---|---|
 | Repeat agreement (identical message ×3) | **1.000** |
-| **Paraphrase agreement (3 real lay renderings)** | **0.750** |
+| **Paraphrase agreement (3 real lay renderings)** | **0.700** |
 | Reply not understood (37 definite forms) | **0.000** |
 | Reply misread as the opposite answer | **0.000** |
 | Hedges coerced into an answer (11 forms) | **0.000** |
@@ -357,7 +367,8 @@ choose the more severe"). It is not a strawman.
 
 | system | under-triage | over-triage | exact-tier accuracy |
 |---|---|---|---|
-| **Framework (full)** | **0.000** | **0.216** | — |
+| **Framework (full, before follow-up)** | **0.000** | **0.216** | — |
+| **Framework as shipped (with follow-up)** | **0.049** | **0.049** | — |
 | NB top-1 baseline | 0.092 | 0.068 | — |
 | **LLM-only (llama3.2:3b)** | **0.169** | **0.827** | 0.454 |
 
@@ -374,9 +385,9 @@ machinery):**
 |---|---|
 | Output validity (one of 4 tiers) | 100% (0 invalid, 0 transport errors over 304 calls) |
 | Determinism at temperature 0 | **100%** label stability (25 cases × 3 identical calls) |
-| Agent-1 extraction, schema-valid | **100%** (was 86.7%) |
+| Agent-1 extraction, schema-valid | **100%** (was 86.7%, UNVERIFIED) |
 | Agent-1 extraction, failure rate | **0%** (was 13.3%) |
-| Agent-1 expected-token recall | **100%** (was 80.0%) |
+| Agent-1 expected-token recall | **100%** (was 80.0%, UNVERIFIED) |
 
 These close limitation **L4**: Agent-1 error was previously unmeasured and
 excluded from the token-level results.
@@ -390,7 +401,7 @@ exactly that for bare complaints ("chest pain", "headache", "stomach pain",
 "constipation"), and those four inputs were 100% of the failures. Two further
 prompt defects were diagnosed the same way: the model split "mild fever" into
 `symptoms:["fever"] + severity:mild` (so the token became `high_fever` — the
-matcher was innocent, scoring `mild fever → mild_fever` at 1.0), and dropped
+matcher was innocent, scoring `mild fever → mild_fever` at 1.0 (UNVERIFIED)), and dropped
 bare one-word messages entirely. The lesson for the paper is that what looked
 like LLM unreliability was mostly integration defects in the layer around it,
 and only measurement distinguished the two.
@@ -399,7 +410,7 @@ and only measurement distinguished the two.
 
 | Prior risk (plan §6) | Status after Stages 0–6 |
 |---|---|
-| "CP gives distribution-free ≥95% coverage" but q̂=1.0 → vacuous | FIXED (Stage 3): LAC gate, q̂≈0.022, set shrinks with evidence; coverage reported honestly (α=0.10 nominal 90%, empirical ~99%). |
+| "CP gives distribution-free ≥95% coverage" but q̂=1.0 → vacuous | FIXED (Stage 3): LAC gate, q̂≈0.022, set shrinks with evidence; coverage reported honestly (α=0.10 nominal 90%, empirical 100%, partly from the fallback, §3.2). |
 | "A τ/δ reject option decides when to abstain" but it is never called | FIXED (Stage 3): the dead `classify_with_abstention` τ/δ path is removed; conformal is the sole gate. |
 | "Calibrated posterior probabilities" but isotonic collapses to 0.000 | FIXED (Stage 3): displayed posteriors are the real (boosted) NB probabilities; isotonic backs only the reported top-1 confidence + ECE/Brier. |
 | "AHP multi-criteria scoring prioritizes urgency" but AHP doesn't change the label | REFRAMED (Stage 4): AHP is a *within-tier ESI prioritizer*, explicitly not the triage label — documented and tested. |
@@ -414,7 +425,7 @@ and only measurement distinguished the two.
 | "The conformal gate abstains" — but at α=0.10 it often returns *everything* | DISCLOSED (Tier 2): the LAC-empty fallback fires on 33.9% of cases at production α; rate now reported at every α (§3.2). |
 | Follow-up loop claimed as the core contribution with **no** evaluation | FIXED (Tier 3): resolution/questions/set-reduction vs two baselines, both evidence models (§3.3). |
 | "Why not just prompt an LLM?" unanswered | FIXED (Tier 3): LLM-only baseline under-triages 16.9% and over-triages 82.7% (§3.4). |
-| L4 "Agent-1 error is unmeasured" | FIXED (Tier 3): 86.7% schema-valid, 80.0% token recall, 13.3% failure on the labelled fixture (§3.4). |
+| L4 "Agent-1 error is unmeasured" | FIXED (Tier 3): measured on the labelled fixture as 86.7% schema-valid, 80.0% token recall (both UNVERIFIED), 13.3% failure; now 100% / 100% / 0% after the D-SEV fix (§3.4). |
 
 ### Mechanism-honesty checklist (all ✓)
 - Conformal gate is **non-vacuous** (q̂ < 1, set varies by input).
@@ -447,20 +458,21 @@ and only measurement distinguished the two.
 - **(L4, now CLOSED)** Agent-1 extraction error is no longer unmeasured. On the
   labelled fixture it is **0% failure / 100% token recall** (§3.4, after the
   D-SEV and prompt fixes), and §3.5 now reports a full **end-to-end** result
-  through real code-mixed lay language: 96.2% token recall, under-triage
-  0.000, +5.3 points of over-triage attributable to extraction.
+  through real code-mixed lay language: 95.4% token recall, under-triage
+  0.000 before follow-up, no over-triage attributable to extraction (0.000).
 - **(L5)** Conformal coverage is **marginal and finite-sample** (n=304
   calibration points). Nominal coverage is slightly under-attained at tight α
   (§3.2), and at production α the gate falls back to "all candidates" on 33.9%
   of cases.
 - **(L6, now RESOLVED)** "No" answers are real evidence in production (§3.3),
   which removed the selector/classifier misalignment and raised resolution
-  3.7×. Residual limitations: the absence term applies only within the
+  3.8×. Residual limitations: the absence term applies only within the
   positive-evidence pool (a deliberate constraint — see the pathology in §3.3),
   and once denials exist the conformal input is no longer exchangeable with the
   calibration set, so the α bound becomes **approximate rather than exact**.
   That is inherent to adaptively collected evidence and is verified empirically
-  (post-follow-up under-triage 0.021 ≤ α = 0.10) rather than assumed.
+  (post-follow-up under-triage 0.021 in the harness, 0.049 in the shipped code,
+  both ≤ α = 0.10) rather than assumed.
 - **(L8, new)** Dataset symptom–disease associations are effectively **binary**:
   across 321 (disease, token) pairs, 85.4% hold in ≥95% of that disease's rows,
   100% hold in ≥70%, and none fall below 0.70. Real clinical associations are
@@ -470,17 +482,22 @@ and only measurement distinguished the two.
   (any cut-off in [0, 0.70] selects the same pool), which is what makes the
   shipped 0.30 defensible.
 - **(L7)** The pediatric IMNCI path needs exam-only signs (breaths/min, chest
-  indrawing, skin pinch) that cannot come from a text message and have no UI, so
-  pediatric cases are effectively untested by these harnesses.
+  indrawing, skin pinch) that cannot come from a text message; a sign the message
+  does not state now goes to the health worker to check instead of being assumed
+  absent. The path is evaluated only on 20 hand-labelled lay messages
+  (`tests/evaluate_child.py`, not a paper figure): condition agreement 0.95,
+  0 of 11 urgent cases under-called.
 
 The system makes **no clinical diagnostic-accuracy claim**.
 
-**Future work (named in the paper, not built):** Agent 2 (DBSCAN outbreak
-surveillance / RAG); real SMS/IVR channel; graceful LLM degradation / backend
+**Future work (named in the paper, not built):** RAG for surveillance; an IVR
+channel; graceful LLM degradation / backend
 failover; speed optimization; clinical validation (anchor severities to ESI or a
-clinician sign-off); real road routing (ORS); full IMNCI ingestion (ear /
+clinician sign-off); full IMNCI ingestion (ear /
 malaria / nutrition axes, young-infant ruleset); folding Agent-1 extraction error
-into the end-to-end metric.
+into the end-to-end metric. Since built: Agent 2 outbreak surveillance
+(`app/surveillance/`), sign-in by role, and SMS (Twilio) plus road routing
+(OpenRouteService) behind `SERVICES_MODE=real` (real calls UNVERIFIED).
 
 ## 6. Reproducing the results
 
@@ -492,6 +509,7 @@ python -m venv .venv && ./.venv/bin/pip install -r requirements.txt   # Python 3
 PYTHONPATH=. ./.venv/bin/python tests/evaluate_oos.py                     # §3.1 baseline + ablations
 PYTHONPATH=. ./.venv/bin/python tests/evaluate_sensitivity.py             # §3.2 alpha + boost sweeps
 PYTHONPATH=. ./.venv/bin/python tests/evaluate_followup.py                # §3.3 follow-up loop
+PYTHONPATH=. ./.venv/bin/python tests/evaluate_followup_production.py     # §3.3 shipped follow-up
 PYTHONPATH=. ./.venv/bin/python tests/evaluate_llm.py                     # §3.4 needs `ollama serve`
 PYTHONPATH=. ./.venv/bin/python tests/evaluate_end_to_end.py              # §3.5 needs Ollama + FAISS
 PYTHONPATH=. ./.venv/bin/python tests/evaluate_prioritization_routing.py  # §3.6 deterministic
@@ -502,7 +520,7 @@ PYTHONPATH=. ./.venv/bin/python tests/evaluate_robustness.py              # §3.
 ```
 
 Add `--write` to any harness to refresh its tracked baseline JSON
-(`tests/eval_{oos,sensitivity,followup,llm,end_to_end,robustness,prioritization_routing}_results.json`);
+(`tests/eval_{oos,sensitivity,followup,followup_production,llm,end_to_end,robustness,prioritization_routing}_results.json`);
 without it, results go to a timestamped `tests/eval_runs/` directory and the
 committed baselines are untouched. The LLM-backed harnesses also accept
 `--limit N` for a capped pass.
@@ -522,3 +540,80 @@ retained as pipeline-wiring regression checks only and are **not** a source of
 paper numbers. Data provenance for every input, including the author-assigned
 severity labels all safety numbers are measured against, is in
 `triage-poc/data/PROVENANCE.md`.
+
+## Beyond the paper (2026-11-25)
+
+Not figures in the paper, and never mixed into them. Read from the tracked
+result files by `triage-poc/paper_results.py`.
+
+**(a) How precise the headline rates are.** 95% Wilson intervals, rebuilt from
+the exact counts in the saved runs (`paper_results.interval_rows`):
+
+| figure | rate | count | 95% interval |
+|---|---|---|---|
+| Prompted model: urgent cases under-called | 16.9% | 24 of 142 | 11.6% – 23.9% |
+| Prompted model: routine cases over-called | 82.7% | 134 of 162 | 76.2% – 87.8% |
+| Framework as shipped: urgent cases under-called | 4.9% | 7 of 142 | 2.4% – 9.8% |
+| Framework as shipped: routine cases over-called | 4.9% | 8 of 162 | 2.5% – 9.4% |
+| Uncertain cases settled by follow-up (shipped) | 83% | 69 of 83 | 73.7% – 89.7% |
+| Symptom matching, cross-validated | 96.3% | 77 of 80 | 89.5% – 98.7% |
+| End to end with follow-up: under-call, clean messages | 3.5% | 5 of 142 | 1.5% – 8.0% |
+| End to end with follow-up: under-call, lay code-mixed | 7.8% | 5 of 64 | 3.4% – 17.0% |
+| Same message sent repeatedly gets the same decision | 100% | 20 of 20 | 83.9% – 100.0% |
+| Different phrasings get the same decision | 70% | 14 of 20 | 48.1% – 85.5% |
+
+The small sets (20 repeat / paraphrase cases, 64 urgent lay messages) give wide
+intervals; read those figures as indicative.
+
+**(b) A stronger prompted model.** The same prompted baseline on the same 304
+cases with `llama3.1:8b` (`BASELINE_MODEL=llama3.1:8b python tests/evaluate_llm.py --write`
+→ `tests/eval_llm_results_llama3_1_8b.json`; `paper_results.baseline_comparison_rows`):
+
+| approach | urgent under-called (95% interval) | routine over-called (95% interval) | malformed replies |
+|---|---|---|---|
+| Prompted model alone: `llama3.2:3b` | 16.9% (11.6% – 23.9%) | 82.7% (76.2% – 87.8%) | 0.0% |
+| Prompted model alone: `llama3.1:8b` | 19.0% (13.4% – 26.3%) | 62.7% (55.0% – 69.8%) | 0.0% |
+| Framework as shipped (`llama3.2:3b` reads the message only) | 4.9% (2.4% – 9.8%) | 4.9% (2.5% – 9.4%) | n/a |
+
+The larger model over-calls less but still answers "SEVERE" to 213 of 303 scored
+cases (one of 304 requests failed in transport) and under-calls no less (27 of
+142). A bigger prompted model does not close the gap to the framework.
+
+**(c) Messages written by people, from a public dataset.**
+`tests/evaluate_public_messages.py` runs the shipped pipeline (single pass, no
+follow-up, age set to adult) on 212 English symptom descriptions written by
+people: the test split of gretelai/symptom_to_diagnosis (Hugging Face,
+Apache-2.0; 22 diseases, all in this project's dataset). These are **not
+caregiver messages**: English only, no age, and written for a dataset rather
+than sent about a patient.
+
+Results (`tests/eval_public_messages_results.json`, run 2026-11-26 on llama3.2:3b;
+`paper_results.public_message_rows`):
+
+| measure | result (95% interval) |
+|---|---|
+| Urgent cases under-called ("need more information" counted as a miss) | 10.9% (4.7% – 23.0%), 5 of 46 |
+| Same, with "need more information" counted as handed to a health worker | 10.9% (4.7% – 23.0%), 5 of 46 |
+| Routine cases over-called | 45.2% (37.8% – 52.8%), 75 of 166 |
+| Exact urgency level | 54.7% (48.0% – 61.3%), 116 of 212 |
+| True disease among the possible conditions | 68.4% (61.9% – 74.3%), 145 of 212 |
+| "Need more information" | 0.5% (0.1% – 2.6%), 1 of 212 |
+| Messages the model could not read | 2 of 212 (one ran past the model's 30 s limit twice) |
+
+What this shows: on free text written by people, single pass, the framework
+still under-calls far less than the prompted model does on the paper's clean
+cases (10.9% vs 16.9%) and over-calls about half as often (45.2% vs 82.7%), but
+it is clearly worse than on the paper's messages (end to end with follow-up:
+3.5% clean, 7.8% lay). The cause is the matching step: about 4 symptoms are
+recognised per message and the true disease is among the possible conditions in
+68% of messages, so the gate is often confidently wrong instead of asking.
+Four of the five misses are peptic ulcer disease (three read as a cold or a
+thyroid problem, one the model could not read); the fifth is dengue read as
+chicken pox. The follow-up questions, which
+settle most uncertain cases in the paper, could not run here (no patient to
+answer them), so these figures are a floor for the shipped app, not its
+measured performance on real conversations.
+
+**(d) Still missing: real caregiver messages.** No result in this map comes
+from messages that caregivers sent about a patient. That needs messages
+collected from caregivers, with consent.

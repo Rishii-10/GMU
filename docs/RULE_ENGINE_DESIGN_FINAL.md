@@ -1,5 +1,7 @@
 # Rule Engine — Design & Implementation (Final)
 
+> **Outdated (2026-11-23):** parts of this document no longer match the code. The current, verified description is [`CODEBASE_CONTEXT.md`](../CODEBASE_CONTEXT.md) at the repo root.
+
 > **Scope:** This document covers `app/rules_engine.py`, `app/disease_classifier.py`, `app/emergency_scorer.py`, `app/followup_question_selector.py`, and their interactions. It reflects the fully implemented and validated state of the rule engine as of September 2026.
 
 ---

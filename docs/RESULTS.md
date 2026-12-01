@@ -34,7 +34,8 @@ parts** — not a new model and not a medical claim.
   profile is cut to a random **2–4 symptom** subset — the realistic condition
   where someone mentions a few symptoms, not a complete record.
 - **Model:** a local `llama3.2:3b` via Ollama.
-- **Test suite:** 627 passed, 1 xfailed, 1 xpassed.
+- **Test suite:** 627 passed, 1 xfailed, 1 xpassed (UNVERIFIED: a test count is
+  not a saved result; `CODEBASE_CONTEXT.md` §0 records the latest full run).
 
 ### 0.4 Reproducing
 
@@ -45,6 +46,7 @@ PYTHONPATH=. python tests/evaluate_llm.py                    # R1   naive baseli
 PYTHONPATH=. python tests/evaluate_oos.py                    # R2b  component ablation
 PYTHONPATH=. python tests/evaluate_sensitivity.py            # R2c  the tunable dial
 PYTHONPATH=. python tests/evaluate_followup.py               # R3   active follow-up
+PYTHONPATH=. python tests/evaluate_followup_production.py    # R2b/R3 follow-up in the shipped code (C5)
 PYTHONPATH=. python tests/evaluate_impact.py                 # R5   practical / SDG
 PYTHONPATH=. python tests/evaluate_end_to_end.py             # R6   text-in → decision-out
 PYTHONPATH=. python tests/evaluate_robustness.py             # R6   language + replies
@@ -82,7 +84,8 @@ uncertain, choose the more severe." It is not a strawman.
 | system | misses urgent ↓ | over-calls ↓ | exact-level accuracy | behaviour |
 |---|---|---|---|---|
 | **LLM-only** (`llama3.2:3b`) | **0.169** (24/142) | **0.827** | 0.454 | collapses to one answer |
-| **Framework** (full) | **0.000** | 0.216 | — | abstains and asks when unsure |
+| **Framework** (full, before follow-up) | **0.000** | 0.216 | — | abstains and asks when unsure |
+| **Framework as shipped** (with follow-up) | **0.049** (7/142) | **0.049** | — | asks up to 3 questions, then decides or hands the case to a health worker |
 
 **The vivid result:** of 304 replies, **251 were "SEVERE"** (plus 36 MODERATE,
 11 MILD, 6 EMERGENCY). The model is simultaneously *unsafe* (misses 16.9% of
@@ -106,7 +109,7 @@ measured outcome.
 |---|---|---|
 | Model collapses to one answer for everything | structured classifier + abstain gate | over-calls **0.827 → 0.216** |
 | Never abstains; confidently wrong | uncertainty gate (abstain-and-ask) | confidently-wrong rate **0.000**; 33.9% of cases routed to "ask" instead of guess |
-| One schema defect silently discarded whole messages | schema repair at the boundary | extraction failure **0.133 → 0.000**; recall **0.800 → 1.000** |
+| One schema defect silently discarded whole messages | schema repair at the boundary | extraction failure **0.133 → 0.000**; recall **0.800 (UNVERIFIED) → 1.000** |
 | "mild fever" mis-read as "fever"; one-word messages dropped entirely | prompt contract + raw-text fallback with a strict confidence gate | fixed; locked by tests |
 | Hallucinated diagnosis in the clinician handoff (a convulsing infant produced "Cervical spondylosis / heating pad") | suppress dataset diagnosis on paths where it is not the basis of the decision | leak suppressed |
 | Follow-up asked unanswerable questions ("…acute liver failure?", "…coma?"); 53.6% fell back to generic phrasing | restrict questions to caller-answerable symptoms + full phrasing coverage | generic phrasing **53.6% → 0%**; unanswerable questions **→ 0** |
@@ -121,15 +124,20 @@ cases. This is the single clearest picture of what the framework buys.
 |---|---|---|---|
 | **C0** | LLM-only (prompt the model) | 0.1690 | 0.8272 |
 | **C1** | + structured classifier (top-1) | 0.0915 | 0.0679 |
-| **C2** | + abstain gate | 0.0634 | 0.0679 |
+| **C2a** | + abstain gate | 0.0915 | 0.0679 |
+| **C2** | + emergency boost | 0.0634 | 0.0679 |
 | **C3** | + worst-case guard (full system) | **0.0000** | 0.2160 |
-| **C4** | + active follow-up (shipped) | 0.0211 | **0.0556** |
+| **C4** | + active follow-up (evaluation harness) | 0.0211 | 0.0556 |
+| **C5** | shipped code, every threshold fitted on training folds only | 0.0493 | **0.0494** |
 
 Read left to right: structure removes most of the naive model's failure (C0→C1);
-the abstain gate removes more (C1→C2); the worst-case guard removes the rest at
+the abstain gate alone changes nothing (C1→C2a) and the emergency boost removes
+more (C2a→C2; it matters only without the worst-case guard, see below); the
+worst-case guard removes the rest at
 the cost of caution (C2→C3); and **active follow-up then buys most of that
 caution back** — over-calls fall 0.216 → 0.056 while misses stay within the
-designed bound (C3→C4).
+designed bound (C3→C4). The shipped code, with every threshold fitted on
+training folds only, gives 0.049 misses and 0.049 over-calls (C5).
 
 ### Table R2b-ii — Component ablation (which layer is load-bearing)
 
@@ -199,6 +207,7 @@ X?", the answer is **read off that same real profile**. Nothing is generated.
 | **counts "no"** *(shipped)* | **smart selector** | **0.7476** | **2.15** | **4.33 → 1.67** | **0.6699** | **0.0556** |
 | counts "no" *(shipped)* | most-frequent | 0.4272 | 2.62 | 4.33 → 1.97 | 0.3398 | 0.1049 |
 | counts "no" *(shipped)* | random | 0.5825 | 2.45 | 4.33 → 1.94 | 0.5437 | 0.0864 |
+| counts "no", **shipped code** (own per-fold classifier and calibration) | smart selector | 0.8313 | 1.93 | 4.47 → 1.48 | 0.6747 | 0.0494 |
 
 ### The story — a two-part finding worth telling honestly
 
@@ -208,7 +217,7 @@ X?", the answer is **read off that same real profile**. Nothing is generated.
    "yes" — but the decision component only ever used "yes". Half the information
    each question was chosen to obtain was thrown away.
 2. **Teach the system to use "no", and the selector wins.** Resolution rises
-   **0.194 → 0.748** (3.9×), questions fall to ~2.1, and the selector now beats
+   **0.194 → 0.748** (3.8×), questions fall to ~2.1, and the selector now beats
    both random (0.583) and most-frequent (0.427).
 
 **A pathology found while implementing the fix.** The obvious way to count "no"
@@ -224,7 +233,10 @@ fine — only a deliberate monotonicity check exposed it.*
 
 **Net effect of the loop:** over-calls **0.216 → 0.056**, at the cost of
 0.021 misses (within the designed bound), with the correct answer retained in
-the candidate set 97.4% of the time.
+the candidate set 97.4% of the time. In the shipped code (last row of Table R3;
+83 cases start uncertain, not 103) over-calls fall 0.179 → 0.049 and misses
+go 0.021 → 0.049, still within the bound; the correct answer stays in the set
+93.8% of the time, and 16.9% of uncertain cases are handed to a health worker.
 
 ---
 
@@ -249,10 +261,10 @@ watches the stream of recorded cases for unusual clusters in an area.
 
 | property | measured |
 |---|---|
-| Size | 11 modules, 789 lines |
+| Size | 14 modules, 1,288 lines |
 | Edits to the triage decision path | **0** |
-| How it reads data | duck-typed `all_cases()` — it does not even hard-import the store |
-| Imports of the decision core | **none** (enforced by an AST test, not a convention) |
+| How it reads data | duck-typed `all_cases()` — it does not even hard-import the store (its alert tools also use the facility directory and a messaging interface) |
+| Imports of the decision core | **none**, direct or indirect (enforced by an AST test, not a convention) |
 | Other changes needed | one new UI tab + one additive, nullable database column |
 
 ```mermaid
@@ -293,7 +305,7 @@ illustrative model with stated assumptions, not field measurements.**
 | | result | without the framework | SDG |
 |---|---|---|---|
 | **A · Access & cost** | **42.1%** of messages resolve to "care at home"; for urgent cases the **naive nearest clinic is unsuitable in 80%** of villages | travel blindly, or to a facility that cannot treat you | 3.8, 10 |
-| **B · Language reach** | code-mixed lay recall **0.962**; same-meaning rephrasings agree **0.75**; replies misread **0.000** | an English-only tool drops the non-English share entirely | 10, 3 |
+| **B · Language reach** | code-mixed lay recall **0.954**; same-meaning rephrasings agree **0.70**; replies misread **0.000** | an English-only tool drops the non-English share entirely | 10, 3 |
 | **C · Caller effort** | **~2.1** yes/no questions to a decision; resolves **74.8%** of unclear cases | be guessed at, or fill a long form | 3.8 |
 
 Illustrative model (assumption stated in the output: 1 avoided trip ≈ 4 hours
@@ -312,24 +324,28 @@ to the language layer alone.
 
 | rendering | n | symptom recall | exact match | misses urgent | agreement with ground-truth-symptom run | cost of the language layer |
 |---|---|---|---|---|---|---|
-| plain English (ceiling) | 304 | 0.993 | 0.980 | **0.000** | 0.997 | −0.006 over-calls |
-| **real code-mixed lay language** | 83 | **0.962** | 0.892 | **0.000** | **0.976** | **+0.053 over-calls** |
+| plain English (ceiling) | 304 | 0.991 | 0.980 | **0.000** | 0.990 | −0.006 over-calls |
+| **real code-mixed lay language** | 83 | **0.954** | 0.892 | **0.000** | **0.976** | **0.000 over-calls** |
+
+With simulated follow-up answers (thresholds fitted on training folds) the same
+runs give misses 0.035 / over-calls 0.086 on plain English and misses 0.078 /
+over-calls 0.368 on lay language.
 
 In the lay condition every symptom is replaced by a genuine caregiver phrasing
 from the project's pre-existing labelled set, rotated across English, Hindi
 (Devanagari) and Hinglish, so each message is truly code-mixed.
 
 > **Caveat to read with it.** The lay subsample is chosen by which symptoms have
-> labelled phrasings, not at random, so its *absolute* over-call rate (0.842) is
+> labelled phrasings, not at random, so its *absolute* over-call rate (0.790) is
 > not comparable to the full set — the ground-truth-symptom run on those same 83
-> rows is already 0.789. Compare the **delta**, not the absolute.
+> rows is already 0.790. Compare the **delta**, not the absolute.
 
 ### R6.2 Robustness to how the message is written
 
 | property | result |
 |---|---|
 | Same message submitted 3× → same decision | **1.000** |
-| 3 different real phrasings of the same content → same decision | **0.750** |
+| 3 different real phrasings of the same content → same decision | **0.700** |
 | Different subset of the same person's symptoms → same decision | 0.866 (277 cases) |
 | Replies not understood (37 forms incl. Hindi/Hinglish) | **0.000** |
 | Replies read as the *opposite* answer | **0.000** |
@@ -346,9 +362,9 @@ instead of inventing an answer.
 |---|---|
 | Valid output format | 100% (0 invalid in 304 calls) |
 | Determinism at temperature 0 | **1.000** |
-| Structured-extraction success | **1.000** (was 0.867) |
-| Expected-symptom recall | **1.000** (was 0.800) |
-| Test suite | 627 passed, 1 xfailed, 1 xpassed |
+| Structured-extraction success | **1.000** (was 0.867, UNVERIFIED) |
+| Expected-symptom recall | **1.000** (was 0.800, UNVERIFIED) |
+| Test suite | 627 passed, 1 xfailed, 1 xpassed (UNVERIFIED) |
 | Deterministic harnesses | reproduce byte-for-byte |
 
 ### R6.4 Systems cost
@@ -378,11 +394,13 @@ not absolutes.)*
 | Routing matches an exhaustive best-choice search | **1.000** (10 scenarios) |
 | Urgent cases only sent to capable facilities | **1.000** |
 | Opening hours respected | **1.000** |
-| Travel time, mean / max | 12.0 / 36.8 min |
+| Travel time, mean / max | 13.1 / 36.8 min |
 
 These are the least novel parts of the system; they are reported for
 completeness. No clinical-correctness claim is made for the priority score, and
-the facility network is a 10-facility synthetic demonstration set.
+the facility network is a 10-facility synthetic demonstration set with an offline
+distance estimate. Real road routing (OpenRouteService, `SERVICES_MODE=real`) was
+added later and is not evaluated here.
 
 ---
 
@@ -401,16 +419,99 @@ Stated plainly rather than discovered by a reader.
 3. **Only 2 conditions carry the top urgency label**, so the urgent group is
    dominated by the second tier.
 4. **No user study and no field deployment.** No real caller has used this.
-5. **The children's pathway is not evaluated.** It needs physical-examination
-   findings that cannot come from a text message; it is a faithful rule-based
-   implementation of published guidance, held out of scope.
+5. **The children's pathway is evaluated only on a small set, outside the paper.**
+   On 20 hand-labelled lay messages (`tests/eval_child_results.json`) it agrees
+   with the WHO chart classification in 0.95 of cases and under-calls 0 of 11
+   urgent cases. Examination findings a message does not state are not assumed:
+   the case goes to the health worker to check them.
 6. **Once follow-up answers are used, the guard's bound becomes approximate**
-   rather than exact. Checked empirically (0.021 ≤ 0.10) rather than assumed.
+   rather than exact. Checked empirically (0.021 in the evaluation harness, 0.049
+   in the shipped code, both ≤ 0.10) rather than assumed.
 7. **A single local model** (`llama3.2:3b`) was used; results may differ with
-   another model.
+   another model. Only the prompted baseline was also run with `llama3.1:8b`
+   (see Beyond the paper).
 
 All are named as future work: clinical validation, real-world data, a user
 study with health workers, and a larger labelled set of lay phrasings.
+
+---
+
+## Beyond the paper (2026-11-25)
+
+Not figures in the paper, and never mixed into them. Read from the tracked
+result files by `triage-poc/paper_results.py`.
+
+**(a) How precise the headline rates are.** 95% Wilson intervals, rebuilt from
+the exact counts in the saved runs (`paper_results.interval_rows`):
+
+| figure | rate | count | 95% interval |
+|---|---|---|---|
+| Prompted model: urgent cases under-called | 16.9% | 24 of 142 | 11.6% – 23.9% |
+| Prompted model: routine cases over-called | 82.7% | 134 of 162 | 76.2% – 87.8% |
+| Framework as shipped: urgent cases under-called | 4.9% | 7 of 142 | 2.4% – 9.8% |
+| Framework as shipped: routine cases over-called | 4.9% | 8 of 162 | 2.5% – 9.4% |
+| Uncertain cases settled by follow-up (shipped) | 83% | 69 of 83 | 73.7% – 89.7% |
+| Symptom matching, cross-validated | 96.3% | 77 of 80 | 89.5% – 98.7% |
+| End to end with follow-up: under-call, clean messages | 3.5% | 5 of 142 | 1.5% – 8.0% |
+| End to end with follow-up: under-call, lay code-mixed | 7.8% | 5 of 64 | 3.4% – 17.0% |
+| Same message sent repeatedly gets the same decision | 100% | 20 of 20 | 83.9% – 100.0% |
+| Different phrasings get the same decision | 70% | 14 of 20 | 48.1% – 85.5% |
+
+The small sets (20 repeat / paraphrase cases, 64 urgent lay messages) give wide
+intervals; read those figures as indicative.
+
+**(b) A stronger prompted model.** The same prompted baseline on the same 304
+cases with `llama3.1:8b` (`BASELINE_MODEL=llama3.1:8b python tests/evaluate_llm.py --write`
+→ `tests/eval_llm_results_llama3_1_8b.json`; `paper_results.baseline_comparison_rows`):
+
+| approach | urgent under-called (95% interval) | routine over-called (95% interval) | malformed replies |
+|---|---|---|---|
+| Prompted model alone: `llama3.2:3b` | 16.9% (11.6% – 23.9%) | 82.7% (76.2% – 87.8%) | 0.0% |
+| Prompted model alone: `llama3.1:8b` | 19.0% (13.4% – 26.3%) | 62.7% (55.0% – 69.8%) | 0.0% |
+| Framework as shipped (`llama3.2:3b` reads the message only) | 4.9% (2.4% – 9.8%) | 4.9% (2.5% – 9.4%) | n/a |
+
+The larger model over-calls less but still answers "SEVERE" to 213 of 303 scored
+cases (one of 304 requests failed in transport) and under-calls no less (27 of
+142). A bigger prompted model does not close the gap to the framework.
+
+**(c) Messages written by people, from a public dataset.**
+`tests/evaluate_public_messages.py` runs the shipped pipeline (single pass, no
+follow-up, age set to adult) on 212 English symptom descriptions written by
+people: the test split of gretelai/symptom_to_diagnosis (Hugging Face,
+Apache-2.0; 22 diseases, all in this project's dataset). These are **not
+caregiver messages**: English only, no age, and written for a dataset rather
+than sent about a patient.
+
+Results (`tests/eval_public_messages_results.json`, run 2026-11-26 on llama3.2:3b;
+`paper_results.public_message_rows`):
+
+| measure | result (95% interval) |
+|---|---|
+| Urgent cases under-called ("need more information" counted as a miss) | 10.9% (4.7% – 23.0%), 5 of 46 |
+| Same, with "need more information" counted as handed to a health worker | 10.9% (4.7% – 23.0%), 5 of 46 |
+| Routine cases over-called | 45.2% (37.8% – 52.8%), 75 of 166 |
+| Exact urgency level | 54.7% (48.0% – 61.3%), 116 of 212 |
+| True disease among the possible conditions | 68.4% (61.9% – 74.3%), 145 of 212 |
+| "Need more information" | 0.5% (0.1% – 2.6%), 1 of 212 |
+| Messages the model could not read | 2 of 212 (one ran past the model's 30 s limit twice) |
+
+What this shows: on free text written by people, single pass, the framework
+still under-calls far less than the prompted model does on the paper's clean
+cases (10.9% vs 16.9%) and over-calls about half as often (45.2% vs 82.7%), but
+it is clearly worse than on the paper's messages (end to end with follow-up:
+3.5% clean, 7.8% lay). The cause is the matching step: about 4 symptoms are
+recognised per message and the true disease is among the possible conditions in
+68% of messages, so the gate is often confidently wrong instead of asking.
+Four of the five misses are peptic ulcer disease (three read as a cold or a
+thyroid problem, one the model could not read); the fifth is dengue read as
+chicken pox. The follow-up questions, which
+settle most uncertain cases in the paper, could not run here (no patient to
+answer them), so these figures are a floor for the shipped app, not its
+measured performance on real conversations.
+
+**(d) Still missing: real caregiver messages.** No result in this document comes
+from messages that caregivers sent about a patient. That needs messages
+collected from caregivers, with consent.
 
 ---
 

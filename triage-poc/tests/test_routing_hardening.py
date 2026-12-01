@@ -129,9 +129,15 @@ def test_shortfall_is_recorded_and_the_case_is_still_routed():
     assert any("recording the shortfall" in r for r in d.reasoning)
 
 
-def test_no_eligible_facility_at_requested_radius_is_still_honest():
+def test_urgent_case_widens_when_nothing_is_eligible_within_the_radius():
+    # paper §4.4: an urgent case is never left unrouted while a facility exists
     far = _fac("Far ER", 100)
     d = route(ClassificationLabel.EMERGENCY, "Home", _db(far), at=DAY, radius_km=60)
+    assert d.facility.name == "Far ER" and d.radius_km_used == 120.0
+
+
+def test_no_facility_within_the_widest_radius_is_still_honest():
+    d = route(ClassificationLabel.EMERGENCY, "Home", _db(_fac("Very far ER", 250)), at=DAY, radius_km=60)
     assert d.no_facility_found
 
 

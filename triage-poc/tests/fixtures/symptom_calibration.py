@@ -1,7 +1,7 @@
 """
 Labelled symptom-text -> expected dataset-token sample (Phase 8), for
 calibrating app.disambiguation.FAISSDisambiguator.match_dataset_symptom()'s
-confidence threshold (currently DEFAULT_DATASET_CONFIDENCE_THRESHOLD=0.65,
+confidence threshold (now DEFAULT_DATASET_CONFIDENCE_THRESHOLD=0.45, calibrated on this sample; at the time 0.65,
 explicitly flagged UNCALIBRATED in app/disambiguation.py -- this fixture is
 the labelled sample that flag says doesn't exist yet).
 

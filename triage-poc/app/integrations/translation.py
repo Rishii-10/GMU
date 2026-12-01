@@ -93,6 +93,37 @@ class IdentityTranslator(Translator):
         return None
 
 
+def _passthrough(text: str, target_language: str) -> TranslationResult:
+    return TranslationResult(
+        original_text=text, translated_text=text, source_language=None, target_language=target_language
+    )
+
+
+def _translation_item(text: str, item, target_language: str) -> TranslationResult:
+    """One element of Google's `translations` array, or a passthrough when
+    it is not the expected {"translatedText": str, ...} shape."""
+    if not isinstance(item, dict) or not isinstance(item.get("translatedText"), str):
+        return _passthrough(text, target_language)
+    source = item.get("detectedSourceLanguage")
+    return TranslationResult(
+        original_text=text,
+        translated_text=item["translatedText"],
+        source_language=source if isinstance(source, str) else None,
+        target_language=target_language,
+    )
+
+
+def _translations(resp) -> Optional[list]:
+    """body["data"]["translations"] as a list, or None when the body is not
+    JSON or not that shape (a malformed reply degrades like an unreachable
+    API instead of raising)."""
+    try:
+        items = resp.json()["data"]["translations"]
+    except (ValueError, KeyError, IndexError, TypeError):
+        return None
+    return items if isinstance(items, list) else None
+
+
 class GoogleTranslateProvider(Translator):
     """Real implementation: Google Cloud Translation API v2
     (POST https://translation.googleapis.com/language/translate/v2),
@@ -129,14 +160,10 @@ class GoogleTranslateProvider(Translator):
                 original_text=text, translated_text=text, source_language=None, target_language=target_language
             )
 
-        body = resp.json()
-        translation = body["data"]["translations"][0]
-        return TranslationResult(
-            original_text=text,
-            translated_text=translation["translatedText"],
-            source_language=translation.get("detectedSourceLanguage"),
-            target_language=target_language,
-        )
+        items = _translations(resp)
+        if not items:
+            return _passthrough(text, target_language)
+        return _translation_item(text, items[0], target_language)
 
     def translate_batch(self, texts: list[str], target_language: str = "en") -> list[TranslationResult]:
         """Single POST with repeated `q` params -- Google Translate v2
@@ -164,16 +191,12 @@ class GoogleTranslateProvider(Translator):
                 for t in texts
             ]
 
-        translations = resp.json()["data"]["translations"]
-        return [
-            TranslationResult(
-                original_text=orig,
-                translated_text=tr["translatedText"],
-                source_language=tr.get("detectedSourceLanguage"),
-                target_language=target_language,
-            )
-            for orig, tr in zip(texts, translations)
-        ]
+        translations = _translations(resp)
+        if translations is None or len(translations) != len(texts):
+            # Malformed, or not one translation per input: zip() would
+            # silently drop strings, so keep every original instead.
+            return [_passthrough(t, target_language) for t in texts]
+        return [_translation_item(orig, tr, target_language) for orig, tr in zip(texts, translations)]
 
     def detect_language(self, text: str) -> Optional[str]:
         import requests
@@ -188,6 +211,8 @@ class GoogleTranslateProvider(Translator):
             resp.raise_for_status()
         except requests.RequestException:
             return None
-        body = resp.json()
-        detections = body.get("data", {}).get("detections", [[]])[0]
-        return detections[0]["language"] if detections else None
+        try:
+            language = resp.json()["data"]["detections"][0][0]["language"]
+        except (ValueError, KeyError, IndexError, TypeError):
+            return None  # malformed body: treated as "undetected"
+        return language if isinstance(language, str) and language else None

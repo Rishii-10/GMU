@@ -67,7 +67,10 @@ def test_pediatric_resolves_complete_no_danger_sign():
     script = next(s for s in SCRIPTS if s["name"] == "pediatric_resolves_complete_no_danger_sign")
     case, trail, result = _run_script(script)
     assert result.label != ClassificationLabel.EMERGENCY
-    assert result.label != ClassificationLabel.INCOMPLETE_ASSESSMENT
+    # the danger-sign gate is passed; any remaining INCOMPLETE is only the
+    # child's unassessed exam signs (M6, paper §3), never a danger sign
+    assert result.condition != "DANGER_SIGNS_NOT_FULLY_ASSESSED"
+    assert result.label != ClassificationLabel.INCOMPLETE_ASSESSMENT or result.condition == "SIGNS_NOT_ASSESSED"
     assert case.danger_signs.all_assessed()
 
 

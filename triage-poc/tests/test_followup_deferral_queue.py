@@ -101,11 +101,13 @@ def test_danger_sign_answer_polarity(field, yes_present):
     assert getattr(no.danger_signs, field) is (not yes_present)
 
 
-def test_all_four_denied_lets_imnci_classify_and_symptom_budget_is_untouched():
+def test_all_four_denied_hands_unchecked_signs_to_health_worker_and_symptom_budget_is_untouched():
+    # Paper §3 (M6): the dehydration signs were never assessed, so not "no dehydration".
     provider, asked = _scripted(["yes", "no", "no", "no"])
     result, trail = classify_with_adaptive_followup(_child(), RegexBackend(), answer_provider=provider)
     assert len(asked) == 4
-    assert result.label != ClassificationLabel.INCOMPLETE_ASSESSMENT
+    assert result.condition == "SIGNS_NOT_ASSESSED"
+    assert result.deferred and result.deferral_reason == "SIGNS_NEED_IN_PERSON_CHECK"
     assert all(t["token"].startswith(DANGER_SIGN_TOKEN_PREFIX) for t in trail)
 
 

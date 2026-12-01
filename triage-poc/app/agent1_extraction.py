@@ -25,6 +25,7 @@ no-op) or the backend never populated `symptom` in the first place.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from abc import ABC, abstractmethod
@@ -42,11 +43,13 @@ from app.schemas import (
     Severity,
 )
 from app.rules_engine import classify as rules_classify
-from app.disambiguation import DisambiguationResult, Disambiguator, StubDisambiguator
+from app.disambiguation import DANGER_SIGN_PHRASES, DisambiguationResult, Disambiguator, StubDisambiguator
 from app.case_store import CaseStore
 from app import followup_policy
 from app import negation
 from app import followup_question_selector as fqs
+
+log = logging.getLogger("triage.agent1")
 
 EXTRACTION_SYSTEM_PROMPT = """You are a medical field-extraction assistant for a rural SMS/IVR triage \
 system. Extract ONLY the fields below from the patient/caregiver message. Support Hindi, Tamil, \
@@ -193,7 +196,40 @@ def _extract_json_object(text: str) -> dict:
         end = text.rfind("}")
         if start != -1 and end != -1 and end > start:
             text = text[start : end + 1]
-    return json.loads(text)
+    obj = json.loads(text)
+    if not isinstance(obj, dict):
+        raise ValueError(f"expected a JSON object, got {type(obj).__name__}")
+    return obj
+
+
+def _response_json(resp, who: str) -> dict:
+    """The HTTP body as a JSON object. A body that is not JSON, or not an
+    object, means the service cannot serve this request: BackendUnavailable,
+    so every caller's existing fallback applies instead of a crash."""
+    try:
+        body = resp.json()
+    except ValueError as e:
+        raise BackendUnavailable(f"{who} returned a response body that is not JSON") from e
+    if not isinstance(body, dict):
+        raise BackendUnavailable(f"{who} returned an unexpected response ({type(body).__name__})")
+    return body
+
+
+def _ollama_response_text(resp) -> str:
+    text = _response_json(resp, "Ollama").get("response")
+    if not isinstance(text, str):
+        raise BackendUnavailable("Ollama response has no text in its 'response' field")
+    return text
+
+
+def _groq_response_text(resp) -> str:
+    try:
+        text = _response_json(resp, "Groq")["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError) as e:
+        raise BackendUnavailable("Groq response is missing choices[0].message.content") from e
+    if not isinstance(text, str):
+        raise BackendUnavailable("Groq response content is not text")
+    return text
 
 
 class OllamaBackend(LLMBackend):
@@ -231,8 +267,7 @@ class OllamaBackend(LLMBackend):
         except requests.RequestException as e:
             raise BackendUnavailable(f"Ollama unreachable at {self.host}: {e}") from e
 
-        body = resp.json()
-        raw = body.get("response", "")
+        raw = _ollama_response_text(resp)
         try:
             return _extract_json_object(raw)
         except (json.JSONDecodeError, ValueError) as e:
@@ -254,7 +289,10 @@ class OllamaBackend(LLMBackend):
             resp.raise_for_status()
         except requests.RequestException as e:
             raise BackendUnavailable(f"Ollama unreachable at {self.host}: {e}") from e
-        return resp.json().get("response", "").strip()
+        text = _ollama_response_text(resp).strip()
+        if not text:
+            raise BackendUnavailable("Ollama returned an empty response")
+        return text
 
 
 class GroqBackend(LLMBackend):
@@ -297,8 +335,7 @@ class GroqBackend(LLMBackend):
         except requests.RequestException as e:
             raise BackendUnavailable(f"Groq API call failed: {e}") from e
 
-        body = resp.json()
-        raw = body["choices"][0]["message"]["content"]
+        raw = _groq_response_text(resp)
         try:
             return _extract_json_object(raw)
         except (json.JSONDecodeError, ValueError, KeyError) as e:
@@ -324,7 +361,10 @@ class GroqBackend(LLMBackend):
             resp.raise_for_status()
         except requests.RequestException as e:
             raise BackendUnavailable(f"Groq API call failed: {e}") from e
-        return resp.json()["choices"][0]["message"]["content"].strip()
+        text = _groq_response_text(resp).strip()
+        if not text:
+            raise BackendUnavailable("Groq returned an empty response")
+        return text
 
 
 # Minimal bilingual keyword table for the SMS/USSD (Tier 4) fallback. This is
@@ -525,6 +565,46 @@ def _apply_negation_scan(raw_text: str, parsed: dict) -> dict:
     return parsed
 
 
+_NEGATION_BEFORE = re.compile(r"\b(?:no|not|never|without|denies|denied|nahi|nahin)\b|नहीं", re.IGNORECASE)
+# Chest indrawing as a caregiver says it. Measured (child evaluation): "his
+# chest pulls in when he breathes" and "the skin below her ribs sucks in" were
+# not read, so a severe-pneumonia sign became a mild cough.
+_CHEST_INDRAWING = re.compile(
+    r"\bchest\s+indrawing\b|\bpasli\s+chal"
+    r"|\b(?:chest|ribs?|skin)\b[^.,;]{0,30}?\b(?:pull|suck|sink|draw|cav|go)\w*\s+in\b",
+    re.IGNORECASE,
+)
+
+
+def _apply_danger_sign_scan(raw_text: str, parsed: dict) -> dict:
+    """Mark a WHO danger sign the message states in plain words ("not feeding",
+    "very sleepy", "had fits") even when the model missed it. Only ever sets a
+    sign True; a denied one ("no fits", "has had no convulsions", "fits nahi")
+    is skipped."""
+    clauses = [c for c in negation.split_clauses(raw_text) if negation.negated_core(c) is None]
+
+    def _stated(pattern, clause) -> bool:
+        m = pattern.search(clause)
+        if not m:
+            return False
+        # "not able to drink" carries its own negation: only a negation before it
+        # cancels it. Any other sign is cancelled by a negation anywhere in the
+        # clause ("fits nahi aaye", "his chest does not pull in").
+        own_negation = pattern is DANGER_SIGN_PHRASES["not_able_to_drink_or_breastfeed"]
+        return not _NEGATION_BEFORE.search(clause[:m.start()] if own_negation else clause)
+
+    found = [f for f, p in DANGER_SIGN_PHRASES.items() if any(_stated(p, c) for c in clauses)]
+    indrawing = any(_stated(_CHEST_INDRAWING, c) for c in clauses)
+    if not found and not indrawing:
+        return parsed
+    parsed = dict(parsed)
+    if found:
+        parsed["danger_signs"] = {**(parsed.get("danger_signs") or {}), **{f: True for f in found}}
+    if indrawing:  # a caregiver can describe it ("his chest pulls in"); the chart rates it severe
+        parsed["cough"] = {**(parsed.get("cough") or {}), "present": True, "chest_indrawing": True}
+    return parsed
+
+
 # --- Deterministic <2-month infant-age safety net -----------------------------
 #
 # Phase 1 Part B found that llama3.2:3b (and small models generally) copy the
@@ -610,6 +690,65 @@ def _apply_infant_age_floor(raw_text: str, parsed: dict) -> dict:
     return parsed
 
 
+# --- Explicit age in the text ------------------------------------------------
+# The model sometimes keeps the number but drops its unit ("I am 40" ->
+# age_months=40, an adult sent down the child path). An age the text states
+# explicitly wins. In a message only clear age phrasing counts ("40 years
+# old", "I am 40", "2 mahine ka bachcha"), so a duration such as "fever for 3
+# days" or "3 din ka bukhar" is never read as an age, and a decimal ("1.5
+# years") is left to the model. In a reply to the age question any number with
+# a unit counts ("1 year 6 months" = 18), and a bare number means years.
+_AGE_UNITS: tuple[tuple[str, float], ...] = (
+    (r"days?|din|दिन", _MONTHS_PER_DAY),
+    (r"weeks?|wks?|hafte|hafta|हफ्ते|हफ़्ते|सप्ताह", 7 * _MONTHS_PER_DAY),
+    (r"months?|mos?|mahine|mahina|महीने|महीना", 1.0),
+    (r"years?|yrs?|saal|sal|varsh|baras|साल|वर्ष|बरस", 12.0),
+)
+_AGE_NUM = r"(?<![\d.])(\d{1,3})(?![\d.]\d)"
+# "old", or Hindi ka/ki/ke followed by a person ("2 mahine ka bachcha"), not by
+# an illness ("3 din ka bukhar" = a 3-day fever).
+_AGE_MARK = (r"\s*[-\s]?\s*(?:old\b|(?:ka|ki|ke|का|की|के)\s+(?:bach\w*|bet[aie]\w*|ladk\w*|baby|munn\w*|"
+             r"aadmi|admi|aurat|mard|mariz|mareez|बच्\w*|बेट\w*|लड़क\w*|शिशु|आदमी|औरत))")
+_AGE_YEARS_MONTHS = re.compile(_AGE_NUM + r"\s*(?:years?|yrs?|saal|sal)\s*(?:and\s+)?" + _AGE_NUM
+                               + r"\s*(?:months?|mos?|mahine|mahina)")
+_AGE_YEARS_ONLY = re.compile(
+    r"(?:\b(?:i am|i'm|aged?)\s*:?\s*" + _AGE_NUM + r"(?!\s*-?\s*(?:days?|weeks?|months?|mos?)\b))"
+    r"|(?:" + _AGE_NUM + r"\s*(?:yo|y/o|y\.o\.)(?![a-z]))"
+)
+
+
+def age_months_from_text(text: str, reply: bool = False) -> Optional[int]:
+    """Whole months for the one explicit age in `text`; None when there is no
+    explicit age or the text states two different ones. reply=True reads an
+    answer to "How old is the patient?"."""
+    t = (text or "").lower()
+    both = _AGE_YEARS_MONTHS.search(t)
+    if both and (reply or re.match(r"\s*old\b", t[both.end():])):
+        return int(both.group(1)) * 12 + int(both.group(2))
+    found: set[int] = set()
+    for unit, months_per in _AGE_UNITS:
+        pattern = rf"{_AGE_NUM}\s*[-\s]?\s*(?:{unit})(?![a-z])" + ("" if reply else _AGE_MARK)
+        found.update(int(int(m.group(1)) * months_per) for m in re.finditer(pattern, t))
+    found.update(int(m.group(1) or m.group(2)) * 12 for m in _AGE_YEARS_ONLY.finditer(t))
+    if reply and not found:
+        bare = re.fullmatch(r"[^\d.]*?(\d{1,3})[^\d.]*", t)
+        if bare:
+            found.add(int(bare.group(1)) * 12)
+    return found.pop() if len(found) == 1 else None
+
+
+def _apply_age_from_text(raw_text: str, parsed: dict) -> dict:
+    """Use the age the message states explicitly when the model read it differently."""
+    months = age_months_from_text(raw_text)
+    if months is None or parsed.get("age_months") == months:
+        return parsed
+    parsed = dict(parsed)
+    note = f"[age_months set to {months} from the age stated in the message; backend had {parsed.get('age_months')!r}]"
+    parsed["age_months"] = months
+    parsed["notes"] = f"{parsed['notes']} {note}" if parsed.get("notes") else note
+    return parsed
+
+
 class ExtractionValidationError(RuntimeError):
     """Raised when the backend's output can't be made to fit ExtractedCase
     even after enum sanitization -- e.g. a required field has the wrong
@@ -625,15 +764,23 @@ def extract_case(
     case_id: Optional[str] = None,
     language: Optional[str] = None,
 ) -> ExtractedCase:
-    """LLM/backend call -> schema validation. Raises pydantic.ValidationError
-    if the backend's output doesn't fit the schema -- this is intentional:
-    a malformed extraction must not silently become a classified case."""
+    """LLM/backend call -> schema validation. Raises ExtractionValidationError
+    if the backend's output doesn't fit the schema (any shape: not an
+    object, wrong field types, ...) -- this is intentional: a malformed
+    extraction must not silently become a classified case, nor crash the
+    request with an untyped error."""
     parsed = backend.extract(raw_text, context=context)
-    parsed = _sanitize_enum_fields(parsed)
-    parsed = _normalize_symptom_fields(parsed)
-    parsed = _apply_negation_scan(raw_text, parsed)
-    parsed = _apply_infant_age_floor(raw_text, parsed)
+    if not isinstance(parsed, dict):
+        raise ExtractionValidationError(
+            f"{backend.name} output is not a JSON object ({type(parsed).__name__})"
+        )
     try:
+        parsed = _sanitize_enum_fields(parsed)
+        parsed = _normalize_symptom_fields(parsed)
+        parsed = _apply_negation_scan(raw_text, parsed)
+        parsed = _apply_danger_sign_scan(raw_text, parsed)
+        parsed = _apply_age_from_text(raw_text, parsed)
+        parsed = _apply_infant_age_floor(raw_text, parsed)
         return ExtractedCase(
             raw_symptom_text=raw_text,
             case_id=case_id,
@@ -641,7 +788,7 @@ def extract_case(
             llm_backend=backend.name,
             **parsed,
         )
-    except Exception as e:  # pydantic.ValidationError or a malformed-shape TypeError
+    except (ValueError, TypeError, AttributeError, KeyError) as e:  # pydantic.ValidationError is a ValueError; the rest are malformed shapes. A code bug is not hidden as "could not understand".
         raise ExtractionValidationError(
             f"{backend.name} output did not validate against ExtractedCase: {e}"
         ) from e
@@ -669,8 +816,8 @@ def extract_and_classify(
 # Deterministic, auditable question templates -- one per DangerSigns field.
 # Question generation is plain Python, not an LLM call: this keeps the
 # question itself part of the auditable rules layer, consistent with the
-# project's "LLM only at exactly two pipeline points" design (Agent 1
-# extraction and Agent 2 reasoning). If a case ever needs a
+# project's design that the LLM never makes a decision (it reads the message,
+# phrases questions, writes the handoff report and the surveillance brief). If a case ever needs a
 # clinically-tailored/LLM-generated follow-up question instead of a fixed
 # template, that's a real design change and should be asked about, not
 # assumed -- see the caller's task instructions.
@@ -753,6 +900,8 @@ AGE_CLARIFIER_FOLLOWUP_QUESTION = (
     "How old is the patient? Please give an age -- for example "
     "\"3 weeks\", \"6 months\", \"4 years\", or \"70 years\"."
 )
+# Trail token of the age question in the follow-up chat (same name as the field).
+AGE_FOLLOWUP_TOKEN = "age_months"
 
 # Merged lookup _followup_question_for() searches -- keeps
 # DANGER_SIGN_FOLLOWUP_QUESTIONS itself unchanged (existing callers/tests
@@ -1040,7 +1189,9 @@ def _match_reported_symptoms(case: ExtractedCase, disambiguator: Disambiguator) 
     # the observed non-symptom phrases top out at 0.583, so any cut in that
     # gap behaves identically -- the value is not finely tuned, and
     # tests/test_extraction_coverage.py locks the adversarial cases.
-    if not source_phrases and case.raw_symptom_text:
+    # Never for a message that denies something: "no chest pain" must not come
+    # back as chest pain present (paper §4.1).
+    if not source_phrases and case.raw_symptom_text and not case.denied_symptoms:
         raw = case.raw_symptom_text.strip()
         if raw and len(raw.split()) <= _RAW_TEXT_FALLBACK_MAX_WORDS:
             probe = disambiguator.match_dataset_symptom(raw)
@@ -1178,7 +1329,9 @@ def extract_case_with_followup(
                 break  # nothing missing has a template -- can't generate a deterministic question
 
             answer = answer_provider(question)
-            followup_trail.append({"question": question, "answer": answer})
+            # "token" names what was asked (same trail shape as the post-classification loop)
+            token = next(f for f in followup_policy.missing_required(case) if f in _FOLLOWUP_QUESTIONS)
+            followup_trail.append({"question": question, "answer": answer, "token": token})
             turns_used += 1
 
             backend_context.append(f"FOLLOW-UP Q: {question}")
@@ -1257,7 +1410,7 @@ def generate_followup_question_text(
     backend: "LLMBackend",
     language: Optional[str] = None,
 ) -> str:
-    """Ask the Groq LLM to turn a symptom token into a natural-language
+    """Ask the LLM backend (local Ollama by default) to turn a symptom token into a natural-language
     yes/no question. Falls back to the template dictionary when the backend
     is unavailable or raises.
 
@@ -1277,24 +1430,66 @@ def generate_followup_question_text(
         f"Ask a yes/no question about this symptom that helps distinguish "
         f"between the listed diseases."
     )
+    template = fqs.template_for(question_token)
     try:
-        return backend.generate_text(_ADAPTIVE_FOLLOWUP_SYSTEM_PROMPT, user_prompt).strip()
-    except Exception:
-        return fqs.template_for(question_token)
+        text = backend.generate_text(_ADAPTIVE_FOLLOWUP_SYSTEM_PROMPT, user_prompt).strip()
+    except Exception as exc:
+        log.warning("follow-up phrasing failed, using the template: %s", exc)
+        return template
+    # The model only phrases the chosen question (paper §4.3). Measured: it
+    # drifted to other questions ("Is vomiting bringing up food or bile?" for
+    # vomiting) or assumed a symptom ("Is your breathlessness worse when lying
+    # down?"), and the "no" was then recorded against the chosen symptom.
+    return text if _asks_the_same(text, template) else template
 
 
-_YES_WORDS = {"yes", "y", "yeah", "yep", "1", "true", "haan", "han", "haa", "ha", "ji", "हाँ", "हां", "हा"}
-_NO_WORDS = {"no", "n", "nope", "0", "false", "nahi", "nahin", "nai", "na", "नहीं", "नही", "ना"}
+# Words a rephrased question may add or drop without changing what it asks.
+_QUESTION_FILLER = negation._stems(
+    "is are was were do does did have has had having the any patient you your they their there this that "
+    "what which feel feels feeling felt experiencing experience notice noticed currently now today recently "
+    "lately been being get getting with some much"
+)
+
+
+def _asks_the_same(text: str, template: str) -> bool:
+    """True when `text` keeps every content word of the template question and
+    adds none of its own."""
+    meant = negation._stems(template) - _QUESTION_FILLER
+    return bool(meant) and negation._stems(text) - _QUESTION_FILLER == meant
+
+
+# Not "ok"/"okay": to "Is the patient able to drink?" it may only mean "noted".
+_YES_WORDS = {"yes", "y", "yeah", "yep", "true", "haan", "han", "haa", "ha", "ji", "हाँ", "हां", "हा",
+              "sure", "aamam", "aama", "ama", "ஆமாம்", "ஆம்"}
+_NO_WORDS = {"no", "n", "nope", "false", "nahi", "nahin", "nai", "na", "नहीं", "नही", "ना",
+             "not", "never", "illai", "illa", "இல்லை"}
+# A hedge or non-answer anywhere in the reply means "ask again" -- never a yes
+# or no (paper §4.3). Measured: "no idea" and "nahi pata" were read as no.
+_HEDGE = re.compile(
+    r"\b(?:n\s*/\s*a|may\s*be|perhaps|not\s+sure|unsure|i\s+think|(?:do\s*n'?t|do\s+not|dont)\s+know|idk|no\s+idea|"
+    r"no\s+clue|can'?t\s+say|cannot\s+say|sometimes|a\s+little|kind\s+of|sort\s+of|"
+    r"pata\s+nahi\w*|nahi\w*\s+pata|ma+lu+m\s+nahi\w*|nahi\w*\s+ma+lu+m|kabhi\s+kabhi|thoda|"
+    r"theriyala|theriyadhu|therila)\b|पता\s*नहीं|नहीं\s*पता|मालूम\s*नहीं|शायद|தெரியல|தெரியாது",
+    re.IGNORECASE,
+)
 
 
 def parse_yes_no(text: str) -> Optional[bool]:
     """True for a yes, False for a no, None when the reply is neither
-    (caller should re-ask). Only the first word matters, so 'haan ji' and
-    'no, not really' both parse."""
-    words = re.findall(r"[\wऀ-ॿ]+", (text or "").lower())
-    if not words:
+    (caller should re-ask). Read from the first word ('haan ji', 'no, not
+    really'), ignoring the polite 'ji' ('ji nahi' is no). A hedge anywhere,
+    or a reply that says both yes and no, is unclear. A bare '1' / '0' (a
+    keypad answer) counts only on its own, so '1 week' is not a yes."""
+    t = (text or "").lower()
+    if _HEDGE.search(t):
         return None
-    if words[0] in _YES_WORDS:
+    words = re.findall(r"[\wऀ-ॿ஀-௿]+", t)
+    if words in (["1"], ["0"]):
+        return words == ["1"]
+    words = [w for w in words if w != "ji"] or words  # a lone "ji" is still yes
+    if not words or (set(words) & _YES_WORDS and set(words) & _NO_WORDS):
+        return None
+    if words[0] in _YES_WORDS or words[:2] == ["of", "course"]:
         return True
     if words[0] in _NO_WORDS:
         return False
@@ -1318,6 +1513,12 @@ def next_followup_question(
     """
     from app.disease_classifier import get_default_classifier, severity_for_disease
 
+    # An unknown age is asked first (every route depends on it); the answer
+    # re-classifies, and so re-routes, the same case. Asked once.
+    if (AGE_FOLLOWUP_TOKEN in result.missing_fields and case.age_months is None
+            and AGE_FOLLOWUP_TOKEN not in {t.get("token") for t in trail}):
+        return AGE_FOLLOWUP_TOKEN, AGE_CLARIFIER_FOLLOWUP_QUESTION
+
     # Mandatory danger-sign checks come first and do not consume the
     # symptom-question budget: IMCI needs all four answered, and one "yes"
     # forces EMERGENCY on the next classify(), which then ends the loop.
@@ -1325,7 +1526,8 @@ def next_followup_question(
     if danger_q is not None:
         return danger_q
 
-    symptom_turns = sum(1 for t in trail if not is_danger_sign_token(t.get("token")))
+    symptom_turns = sum(1 for t in trail
+                        if not is_danger_sign_token(t.get("token")) and t.get("token") != AGE_FOLLOWUP_TOKEN)
     if symptom_turns >= max_turns or len(result.prediction_set) <= 1:
         return None  # cap reached, CONFIDENT, or nothing to narrow
 
@@ -1393,8 +1595,8 @@ def record_followup_answer(
     question being re-asked. That wasted the answer: the question had been
     chosen by information gain, which models P(absent) as well as P(present),
     so discarding denials left the selector optimising for evidence the model
-    then ignored -- and measurably so (resolution 0.204, no better than asking
-    a random relevant question). Keeping them raises resolution to 0.718
+    then ignored -- and measurably so (resolution 0.194, worse than asking
+    a random relevant question, 0.291). Keeping them raises resolution to 0.748
     (tests/evaluate_followup.py).
 
     The two lists stay separate on purpose: an absent token must never leak
@@ -1402,6 +1604,9 @@ def record_followup_answer(
     unparseable answer updates neither list (the UI re-prompts instead).
     """
     trail.append({"question": question, "answer": answer, "token": token})
+    if token == AGE_FOLLOWUP_TOKEN:
+        months = age_months_from_text(answer, reply=True)
+        return case if months is None else case.model_copy(update={"age_months": months})
     verdict = parse_yes_no(answer)
     if is_danger_sign_token(token):
         if verdict is None:
@@ -1428,6 +1633,10 @@ DEFERRAL_REASONS: dict[str, str] = {
     "SYMPTOMS_INSUFFICIENT": "Not enough symptom information to assess.",
     "ASSESSMENT_INCOMPLETE": "The assessment could not be completed from the caller's answers.",
     "DIFFERENTIAL_UNRESOLVED": "Questions did not narrow the case to one condition; labelled by the most serious one still possible.",
+    "FOLLOWUP_INTERRUPTED": "The follow-up questions could not be completed; the caller was told you will follow up.",
+    "SIGNS_NEED_IN_PERSON_CHECK": "Signs that could make the child's case more urgent were not reported or cannot be "
+                                  "checked by message (for example breathing rate, chest indrawing, the skin pinch); "
+                                  "see the child in person.",
 }
 
 _INCOMPLETE_CONDITION_TO_REASON = {
@@ -1435,6 +1644,7 @@ _INCOMPLETE_CONDITION_TO_REASON = {
     "DANGER_SIGNS_NOT_FULLY_ASSESSED": "DANGER_SIGNS_UNANSWERED",
     "AGE_UNKNOWN_CANNOT_ROUTE": "AGE_UNKNOWN",
     "INSUFFICIENT_SYMPTOM_DATA": "SYMPTOMS_INSUFFICIENT",
+    "SIGNS_NOT_ASSESSED": "SIGNS_NEED_IN_PERSON_CHECK",
 }
 
 
@@ -1480,6 +1690,7 @@ def apply_followup_reply(
     question: str,
     answer: str,
     unclear_so_far: int = 0,
+    gateway: Optional["LanguageGateway"] = None,
 ) -> tuple["ExtractedCase", str]:
     """Handle ONE reply to the pending follow-up question.
 
@@ -1491,7 +1702,17 @@ def apply_followup_reply(
                     is stored in the trail with no evidence and the loop moves on.
     The single source of truth for both the UI chat and the blocking loop.
     """
-    if parse_yes_no(answer) is not None:
+    def _read(reply: str):
+        return age_months_from_text(reply, reply=True) if token == AGE_FOLLOWUP_TOKEN else parse_yes_no(reply)
+
+    understood = _read(answer)
+    if understood is None and gateway is not None:
+        # Paper §4.3: replies are read in the sender's language. A reply the
+        # word lists do not cover is read from its English translation.
+        english = gateway.reply_to_english(answer)
+        if english != answer and _read(english) is not None:
+            answer, understood = english, _read(english)
+    if understood is not None:
         return record_followup_answer(case, trail, token, question, answer), "recorded"
     if unclear_so_far + 1 < MAX_UNCLEAR_REPLIES:
         return case, "reask"
@@ -1528,7 +1749,7 @@ def classify_with_adaptive_followup(
             unclear = 0
             while True:
                 case, status = apply_followup_reply(
-                    case, trail, token, question, answer_provider(outgoing), unclear
+                    case, trail, token, question, answer_provider(outgoing), unclear, gateway
                 )
                 if status != "reask":
                     break

@@ -93,7 +93,7 @@ def run_evaluation():
     log = []
 
     for true_disease, true_band, tokens in cases:
-        cp = clf.classify_with_cp(tokens, alpha=0.05)
+        cp = clf.classify_with_cp(tokens)  # shipped alpha (DEFAULT_CP_ALPHA = 0.10)
 
         if cp.decision == "ABSTAIN" or not cp.prediction_set:
             pred_disease = "ABSTAIN"

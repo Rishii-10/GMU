@@ -471,10 +471,10 @@ class DiseaseClassifier:
         information gain, which explicitly models BOTH P(present) and
         P(absent). Scoring present tokens only therefore discarded half the
         information every question was chosen to obtain, and measurably so --
-        the selector performed no better than asking a random relevant
-        question (0.204 vs 0.243 resolution, tests/evaluate_followup.py).
+        the selector performed worse than asking a random relevant
+        question (0.194 vs 0.291 resolution, tests/evaluate_followup.py).
         With this term the objective and the update rule agree and resolution
-        rises to 0.718. See tests/eval_followup_results.json.
+        rises to 0.748. See tests/eval_followup_results.json.
 
         A token in BOTH lists is treated as present (an explicit mention wins
         over a denial), and absence terms are skipped entirely when the list
@@ -966,7 +966,7 @@ def get_default_classifier() -> "DiseaseClassifier":
     share one instance rather than rebuilding it per call. Mirrors the
     lazy-construction spirit of FAISSDisambiguator (heavy setup deferred to
     first real use), just without the try/except since this module's only
-    dependency is the stdlib csv module."""
+    dependency is local data files (no network service)."""
     global _default_classifier
     if _default_classifier is None:
         _default_classifier = DiseaseClassifier(DiseaseKB.load())

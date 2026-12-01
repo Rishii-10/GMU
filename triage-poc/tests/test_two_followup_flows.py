@@ -36,7 +36,9 @@ from app.agent1_extraction import (
     question_for_incomplete_result,
 )
 from app.rules_engine import classify
-from app.schemas import AgeGroup, ClassificationLabel, DangerSigns, ExtractedCase
+from app.schemas import (
+    AgeGroup, ClassificationLabel, CoughDifficultBreathing, DangerSigns, DiarrheaAssessment, ExtractedCase,
+)
 
 
 def make_case(**kwargs) -> ExtractedCase:
@@ -79,6 +81,8 @@ def test_flow_b_returns_none_when_classification_is_not_incomplete():
             convulsions=False,
             lethargic_or_unconscious=False,
         ),
+        cough=CoughDifficultBreathing(present=False),  # reported absent: nothing left unassessed (M6)
+        diarrhea=DiarrheaAssessment(present=False),
     )
     result = classify(case)
     assert result.label != ClassificationLabel.INCOMPLETE_ASSESSMENT

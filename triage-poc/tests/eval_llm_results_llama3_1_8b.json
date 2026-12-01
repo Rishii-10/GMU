@@ -1,0 +1,25 @@
+{
+  "model": "llama3.1:8b",
+  "triage_baseline": {
+    "n_attempted": 304,
+    "n_scored": 303,
+    "invalid_response_rate": 0.0,
+    "transport_error_rate": 0.0033,
+    "under_triage_rate_emergency_severe": 0.1901,
+    "under_triage_count": 27,
+    "emergency_severe_n": 142,
+    "over_triage_rate_mild_moderate": 0.6273,
+    "exact_tier_accuracy": 0.5116,
+    "label_distribution": {
+      "MILD": 47,
+      "SEVERE": 213,
+      "EMERGENCY": 10,
+      "MODERATE": 33
+    }
+  },
+  "determinism": {
+    "cases": 25,
+    "repeats_per_case": 3,
+    "label_stability_rate": 1.0
+  }
+}

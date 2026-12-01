@@ -144,3 +144,42 @@ def test_tool_seams_do_not_reach_the_triage_decision_core():
         tree = ast.parse((app / mod).read_text())
         names = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
         assert "app.rules_engine" not in names, mod
+
+
+# --- a real contact list for real SMS (2026-11-24) ------------------------------
+import json  # noqa: E402
+
+import pytest  # noqa: E402
+
+from app.surveillance.roster import load_contacts_file  # noqa: E402
+
+_REAL = {"villages": {"Anchetty": [{"name": "ASHA A", "role": "asha", "phone": "+15550001111"},
+                                   {"name": "ANM A", "role": "anm", "phone": "+15550002222"}]},
+         "district_officer": {"name": "DSO", "role": "district_officer", "phone": "+15550003333"}}
+
+
+def test_a_real_contact_list_replaces_the_demo_roster(tmp_path):
+    f = tmp_path / "contacts.json"
+    f.write_text(json.dumps(_REAL), encoding="utf-8")
+    contacts = load_contacts_file(str(f))
+    assert [c["name"] for c in contacts("Anchetty", ("asha", "district_officer"))] == ["ASHA A", "DSO"]
+    assert contacts("Thally", ("asha",)) == []
+    messenger = MockProvider()
+    tools = SurveillanceTools(SurveillanceState(":memory:"), messenger=messenger, contacts=contacts)
+    call = tools.notify_health_workers("Anchetty", "Typhoid", AlertLevel.ALERT, "msg", datetime.now(timezone.utc))
+    assert call.ok and [to for to, _ in messenger.sent] == ["+15550001111", "+15550002222", "+15550003333"]
+
+
+@pytest.mark.parametrize("content", [
+    "{not json",
+    json.dumps({"district_officer": {}}),                                                     # no villages
+    json.dumps({"villages": {"Anchetty": [{"name": "A", "role": "asha", "phone": "12345"}]}}),  # not E.164
+    json.dumps({"villages": {"Anchetty": [{"name": "A", "role": "cook", "phone": "+15550001111"}]}}),
+])
+def test_a_bad_contact_list_is_refused(tmp_path, content):
+    f = tmp_path / "contacts.json"
+    f.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_contacts_file(str(f))
+    with pytest.raises(ValueError):
+        load_contacts_file(str(tmp_path / "missing.json"))

@@ -16,7 +16,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.schemas import AgeGroup, ClassificationLabel, DangerSigns, ExtractedCase
+from app.schemas import (
+    AgeGroup, ClassificationLabel, CoughDifficultBreathing, DangerSigns, DiarrheaAssessment, ExtractedCase,
+)
 from app.rules_engine import classify, classify_via_dataset
 
 
@@ -143,10 +145,12 @@ def test_pediatric_case_keeps_imnci_label_with_dataset_context_attached():
     case = make_case(
         age_months=8,
         danger_signs=ALL_DS_NEGATIVE,
+        cough=CoughDifficultBreathing(present=False),
+        diarrhea=DiarrheaAssessment(present=False),
         symptom_tokens=["high_fever", "chills", "sweating", "vomiting"],
     )
     result = classify(case)
-    # IMNCI's own outcome (no cough/diarrhea reported, no danger signs) --
+    # IMNCI's own outcome (no cough/diarrhea, no danger signs) --
     # label must stay MILD/NO_DANGER_SIGNS..., never overridden by the
     # dataset classifier's opinion.
     assert result.label == ClassificationLabel.MILD

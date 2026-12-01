@@ -25,9 +25,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from app.agent1_extraction import LLMBackend
 from app.surveillance import alert_policy, analytics, detect, recommend
-from app.surveillance.brief import generate_brief
+from app.surveillance.brief import LLMBackend, generate_brief
 from app.surveillance.ingest import from_case_store
 from app.surveillance.schemas import Alert, SurveillanceCase, SurveillanceReport, ToolCall
 from app.surveillance.state import SurveillanceState

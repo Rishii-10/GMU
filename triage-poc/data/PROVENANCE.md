@@ -89,3 +89,17 @@ byte-for-byte; `evaluate_llm`, `evaluate_end_to_end` and
 `evaluate_robustness` call a local `llama3.2:3b` and so are reproducible only
 up to the model's own determinism (measured at 1.0 label stability at
 temperature 0 -- see `tests/eval_robustness_results.json`).
+
+## `symptom_to_diagnosis_test.jsonl` (added 2026-11-25; extra evaluation only)
+
+- **Source:** the test split of the public dataset `gretelai/symptom_to_diagnosis`
+  on Hugging Face, licensed **Apache-2.0** (redistributed unchanged here under
+  that licence). 212 rows `{"input_text", "output_text"}`: a short English
+  description of symptoms written by a person, and the disease it describes.
+- **Used by:** `tests/evaluate_public_messages.py` only (not by the app, not by
+  any figure in the paper). All 22 diseases are in `disease_symptoms.csv`; two
+  names are mapped (`peptic ulcer disease` -> `Peptic ulcer diseae`,
+  `gastroesophageal reflux disease` -> `GERD`), the rest match ignoring case.
+- **What it is not:** real caregiver messages. The texts are English only,
+  were written for a dataset rather than sent about a patient, and state no
+  age. Real caregiver messages (with consent) remain an open need.

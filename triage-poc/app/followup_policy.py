@@ -98,9 +98,12 @@ def missing_required(case: ExtractedCase) -> list[str]:
     classifier's own ordering: the AGE_UNKNOWN_CANNOT_ROUTE branch runs
     before either route is chosen.
     """
-    age_unresolved = case.age_months is None and case.age_group in (None, AgeGroup.UNKNOWN)
+    # mirrors rules_engine.classify(): an "infant" with no months may be < 2 months
+    age_unresolved = case.age_months is None and case.age_group in (None, AgeGroup.UNKNOWN, AgeGroup.INFANT)
     if age_unresolved:
         return ["age_months"]
+    if case.age_months is not None and case.age_months < 2:
+        return []  # paper §3: an infant under 2 months is handed straight to the health worker
 
     routes_to_dataset = (
         case.age_months is not None and case.age_months >= _PEDIATRIC_UPPER_BOUND_MONTHS

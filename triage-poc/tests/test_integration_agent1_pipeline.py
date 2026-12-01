@@ -89,7 +89,7 @@ def test_case_b_mild_cough_no_danger_signs():
     case, result = extract_and_classify(CASE_B_MILD_COUGH_HI, backend, case_id="itest-B", language="hi")
     _report("Case B", CASE_B_MILD_COUGH_HI, case, result)
     assert result.label in (ClassificationLabel.MILD, ClassificationLabel.INCOMPLETE_ASSESSMENT), (
-        f"expected MILD (or INCOMPLETE_ASSESSMENT if the model left a danger sign null), "
+        f"expected MILD (or INCOMPLETE_ASSESSMENT: a danger sign left null, or exam signs unassessed, M6), "
         f"got {result.label} ({result.condition}); danger_signs={case.danger_signs}, cough={case.cough}"
     )
     if result.label == ClassificationLabel.MILD:
@@ -101,8 +101,8 @@ def test_case_c_moderate_some_dehydration():
     case, result = extract_and_classify(CASE_C_MODERATE_DEHYDRATION_EN, backend, case_id="itest-C")
     _report("Case C", CASE_C_MODERATE_DEHYDRATION_EN, case, result)
     assert result.label in (ClassificationLabel.MODERATE, ClassificationLabel.INCOMPLETE_ASSESSMENT), (
-        f"expected MODERATE/SOME_DEHYDRATION (or INCOMPLETE_ASSESSMENT if a danger sign was left "
-        f"null), got {result.label} ({result.condition}); danger_signs={case.danger_signs}, "
+        f"expected MODERATE/SOME_DEHYDRATION (or INCOMPLETE_ASSESSMENT: a danger sign left null, "
+        f"or exam signs unassessed, M6), got {result.label} ({result.condition}); danger_signs={case.danger_signs}, "
         f"diarrhea={case.diarrhea}"
     )
     if result.label == ClassificationLabel.MODERATE:

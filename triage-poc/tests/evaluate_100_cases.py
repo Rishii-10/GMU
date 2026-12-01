@@ -104,7 +104,7 @@ def run_evaluation() -> dict:
 
     for true_disease, tokens in cases:
         true_sev = severity_for_disease(true_disease).value
-        cp = clf.classify_with_cp(tokens, alpha=0.05)
+        cp = clf.classify_with_cp(tokens)  # shipped alpha (DEFAULT_CP_ALPHA = 0.10)
 
         if cp.decision == "ABSTAIN":
             abstained += 1

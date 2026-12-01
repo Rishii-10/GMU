@@ -72,12 +72,11 @@ class ORSProvider(RoutingProvider):
         except requests.RequestException:
             return self._fallback.get_route(origin, destination)
 
-        body = resp.json()
         try:
-            summary = body["routes"][0]["summary"]
+            summary = resp.json()["routes"][0]["summary"]
             distance_km = summary["distance"] / 1000.0
             eta_minutes = summary["duration"] / 60.0
-        except (KeyError, IndexError):
+        except (ValueError, KeyError, IndexError, TypeError):  # not JSON, or not a route
             return self._fallback.get_route(origin, destination)
 
         maps_link = (

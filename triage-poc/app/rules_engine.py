@@ -170,6 +170,52 @@ def classify_cough_or_difficult_breathing(case: ExtractedCase) -> Optional[Class
     )
 
 
+def _dehydration_signs(case: ExtractedCase) -> tuple[dict, dict]:
+    """The WHO IMCI 'severe' and 'some' dehydration sign tiers (field -> value)."""
+    d = case.diarrhea
+    severe = {
+        "lethargic_or_unconscious": case.danger_signs.lethargic_or_unconscious,  # shared sign, not duplicated
+        "sunken_eyes": d.sunken_eyes,
+        "drinks_poorly_or_not_able": d.drinks_poorly_or_not_able,
+        "skin_pinch_goes_back_very_slowly": d.skin_pinch_goes_back_very_slowly,
+    }
+    some = {
+        "restless_or_irritable": d.restless_or_irritable,
+        "sunken_eyes": d.sunken_eyes,
+        "drinks_eagerly_thirsty": d.drinks_eagerly_thirsty,
+        "skin_pinch_goes_back_slowly": d.skin_pinch_goes_back_slowly,
+    }
+    return severe, some
+
+
+def unassessed_signs_that_could_raise(case: ExtractedCase, label: ClassificationLabel) -> list[str]:
+    """Child path: fields still unassessed (None) that could make `label` more
+    urgent. Paper §3: "not mentioned" is never "absent", so a child's result
+    stands only when this is empty. SEVERE is the most either axis can give
+    (EMERGENCY comes only from the danger signs, already all answered here).
+    "cough" / "diarrhea" mean the symptom itself was never reported either way."""
+    if SEVERITY_RANK[label] <= SEVERITY_RANK[ClassificationLabel.SEVERE]:
+        return []
+    missing: list[str] = []
+    c = case.cough
+    if c is None or c.present is None:
+        missing.append("cough")
+    elif c.present:
+        missing += [f for f in ("chest_indrawing", "stridor_when_calm") if getattr(c, f) is None]
+        if label == ClassificationLabel.MILD and c.breaths_per_minute is None:
+            missing.append("breaths_per_minute")
+    d = case.diarrhea
+    if d is None or d.present is None:
+        missing.append("diarrhea")
+    elif d.present:
+        severe, some = _dehydration_signs(case)
+        for tier, signs in ((ClassificationLabel.SEVERE, severe), (ClassificationLabel.MODERATE, some)):
+            # the tier is still reachable if its signs present or unassessed number 2 or more
+            if SEVERITY_RANK[tier] < SEVERITY_RANK[label] and sum(v is not False for v in signs.values()) >= 2:
+                missing += [k for k, v in signs.items() if v is None and k not in missing]
+    return missing
+
+
 def classify_diarrhea_dehydration(case: ExtractedCase) -> Optional[ClassificationResult]:
     """Two-of-the-following logic per WHO IMCI. Returns None if diarrhea
     was not reported/assessed at all."""
@@ -177,14 +223,7 @@ def classify_diarrhea_dehydration(case: ExtractedCase) -> Optional[Classificatio
     if d is None or d.present is not True:
         return None
 
-    lethargic = case.danger_signs.lethargic_or_unconscious  # shared sign, not duplicated
-
-    severe_signs = {
-        "lethargic_or_unconscious": lethargic,
-        "sunken_eyes": d.sunken_eyes,
-        "drinks_poorly_or_not_able": d.drinks_poorly_or_not_able,
-        "skin_pinch_goes_back_very_slowly": d.skin_pinch_goes_back_very_slowly,
-    }
+    severe_signs, some_signs = _dehydration_signs(case)
     severe_present = [k for k, v in severe_signs.items() if v is True]
     if len(severe_present) >= 2:
         return ClassificationResult(
@@ -194,12 +233,6 @@ def classify_diarrhea_dehydration(case: ExtractedCase) -> Optional[Classificatio
             case_id=case.case_id,
         )
 
-    some_signs = {
-        "restless_or_irritable": d.restless_or_irritable,
-        "sunken_eyes": d.sunken_eyes,
-        "drinks_eagerly_thirsty": d.drinks_eagerly_thirsty,
-        "skin_pinch_goes_back_slowly": d.skin_pinch_goes_back_slowly,
-    }
     some_present = [k for k, v in some_signs.items() if v is True]
     if len(some_present) >= 2:
         return ClassificationResult(
@@ -324,14 +357,14 @@ def classify_via_dataset(case: ExtractedCase) -> ClassificationResult:
       - Bernoulli Naive Bayes posteriors over 41 diseases, isotonic-calibrated
         (Niculescu-Mizil & Caruana, ICML 2005).
       - Nonconformity score s(d) = 1 − P̂_calibrated(d | symptoms).
-      - CP prediction set at α=0.05 carries a formal ≥95% coverage guarantee
+      - CP prediction set at α=0.10 carries a formal ≥90% coverage guarantee
         (true disease is in the set) under exchangeability.
       - set_size=1 → CONFIDENT; 2-3 → UNCERTAIN (adaptive follow-up); ≥4 → ABSTAIN.
       - UNCERTAIN path uses worst-case (maximum) severity across the prediction
         set so the CHW never under-triages while the diagnosis is still open.
 
     Stage 2 — AHP-weighted emergency scoring (CONFIDENT path only):
-      - Six-attribute acuity score (Saaty 1980 AHP, CR=0.0205).
+      - Six-attribute acuity score (Saaty 1980 AHP, CR derived at import, 0.0198).
       - WHO IMCI danger-sign hard override.
       - ESI-aligned band mapping (AHRQ ESI Handbook v5).
 
@@ -566,6 +599,9 @@ def classify(case: ExtractedCase) -> ClassificationResult:
         age_group INFANT/CHILD): the existing pediatric IMNCI path, with
         dataset-classifier candidates attached as supplementary context
         (_attach_dataset_context) -- never overriding the IMNCI label.
+        A child's MILD/MODERATE result stands only when no unassessed sign
+        could raise it (unassessed_signs_that_could_raise); otherwise
+        INCOMPLETE_ASSESSMENT / "SIGNS_NOT_ASSESSED" for the health worker.
     """
 
     # Young infant (<2mo): a real, tracked clinical gap, not a generic
@@ -610,7 +646,18 @@ def classify(case: ExtractedCase) -> ClassificationResult:
     # app/followup_policy.py) rather than treating it like an unassessed
     # danger sign. Runs before every route below -- an unrouteable case
     # must never reach a classifier.
-    age_unresolved = case.age_months is None and case.age_group in (None, AgeGroup.UNKNOWN)
+    # An "infant" with no age in months may be under 2 months (paper §3: only a
+    # KNOWN young infant is handed straight over), so its age is asked too.
+    age_unresolved = case.age_months is None and case.age_group in (None, AgeGroup.UNKNOWN, AgeGroup.INFANT)
+    if age_unresolved and case.danger_signs.any_true():
+        # Paper §4.2: the danger-sign override sits above everything; its only
+        # exception (§3) is a KNOWN infant under 2 months. Ask the age so the
+        # case can be re-classified (and re-routed) once it is known.
+        hit = classify_danger_signs(case)
+        return hit.model_copy(update={
+            "reasoning": hit.reasoning + ["age unknown: the danger-sign override applies; the age is still asked."],
+            "missing_fields": ["age_months"],
+        })
     if age_unresolved:
         return ClassificationResult(
             label=ClassificationLabel.INCOMPLETE_ASSESSMENT,
@@ -661,13 +708,31 @@ def classify(case: ExtractedCase) -> ClassificationResult:
             condition="NO_DANGER_SIGNS_NO_SPECIFIC_ILLNESS_CLASSIFIED",
             reasoning=[
                 "no danger signs present, and no cough/diarrhea axis was "
-                "applicable (not reported or not present) -- default to MILD.",
+                "applicable (both reported absent) -- default to MILD.",
                 "NOTE: this is an absence-of-evidence result, not a clean "
                 "bill of health; it means no implemented classification "
                 "axis matched, not that no illness exists.",
             ],
             case_id=case.case_id,
         )
-        return _attach_dataset_context(result, case)
+    else:
+        result = most_severe_wins(axis_results)
 
-    return _attach_dataset_context(most_severe_wins(axis_results), case)
+    # Paper §3 (owner decision 2026-11-24, M6): an unassessed sign is not an
+    # absent one. If any could still raise the level, the child goes to the
+    # health worker for the in-person checks instead of a lower label.
+    unassessed = unassessed_signs_that_could_raise(case, result.label)
+    if unassessed:
+        result = ClassificationResult(
+            label=ClassificationLabel.INCOMPLETE_ASSESSMENT,
+            condition="SIGNS_NOT_ASSESSED",
+            reasoning=result.reasoning + [
+                f"from the signs reported: {result.condition} ({result.label.value}); "
+                f"not assessed and could make it more urgent: {unassessed}",
+                "an unassessed sign is not treated as absent (paper §3) -> "
+                "INCOMPLETE_ASSESSMENT; a health worker must check the child in person.",
+            ],
+            missing_fields=unassessed,
+            case_id=case.case_id,
+        )
+    return _attach_dataset_context(result, case)

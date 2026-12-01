@@ -56,7 +56,7 @@ kept in one place so Phase 7 is purely additive, no rework of this module.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from datetime import datetime, time as dt_time, timezone
+from datetime import datetime, time as dt_time, timedelta, timezone
 from typing import Optional
 from zoneinfo import ZoneInfo
 
@@ -182,9 +182,9 @@ def is_facility_open(facility: Facility, at: datetime) -> bool:
     open_t = _parse_hhmm(facility.open_time)
     close_t = _parse_hhmm(facility.close_time)
     if open_t <= close_t:
-        return open_t <= current <= close_t
+        return open_t <= current < close_t  # closed from the closing minute on
     # Overnight span, e.g. "20:00"-"06:00".
-    return current >= open_t or current <= close_t
+    return current >= open_t or current < close_t
 
 
 def filter_eligible_facilities(facilities: list[Facility], urgency: str, at: datetime) -> list[Facility]:
@@ -323,6 +323,21 @@ def route(
     reasoning.append(
         f"{len(base_eligible)} facility(ies) eligible for {urgency} (availability+capability filter)"
     )
+    # An urgent case is never left unrouted while a facility exists: widen the
+    # radius for the urgency filter too, then fall back to the nearest facility
+    # with emergency care.
+    for wider in [w for w in WIDEN_RADII_KM if w > radius_km]:
+        if base_eligible:
+            break
+        base_eligible = filter_eligible_facilities(facility_db.facilities_within_radius(coords, wider), urgency, at)
+        if base_eligible:
+            reasoning.append(f"none eligible within {radius_km}km; widened to {wider}km: {len(base_eligible)} eligible")
+            radius_km = wider
+    if not base_eligible:
+        widest = max((radius_km, *WIDEN_RADII_KM))
+        base_eligible = [f for f in facility_db.facilities_within_radius(coords, widest) if f.has_emergency_care]
+        if base_eligible:
+            reasoning.append(f"no facility passes the {urgency} filter; falling back to facilities with emergency care")
     if not base_eligible:
         return DispatchResult(
             urgency=urgency,
@@ -366,6 +381,13 @@ def route(
         dist = info.road_distance_km if info.road_distance_km is not None else float("inf")
         routed.append((eta, not f.has_doctor_24hr, dist, f.name, f, info))
     routed.sort(key=lambda t: t[:4])
+    if urgency == "URGENT":
+        # an urgent case must find the facility still open when it gets there
+        on_arrival = [t for t in routed if t[0] == float("inf") or is_facility_open(t[4], at + timedelta(minutes=t[0]))]
+        if on_arrival and len(on_arrival) < len(routed):
+            reasoning.append("skipped facilities that would close before the patient arrives: "
+                             + ", ".join(t[3] for t in routed if t not in on_arrival))
+            routed = on_arrival
     eta, _, _, _, top, route_info = routed[0]
     reasoning.append(
         f"fastest by travel time ({route_info.provider}): {top.name} -- "

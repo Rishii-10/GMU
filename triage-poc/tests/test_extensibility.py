@@ -23,14 +23,19 @@ _APP = Path(__file__).resolve().parent.parent / "app"
 # backend, and village coordinates. NOT rules_engine / disambiguation / the
 # follow-up modules -- i.e. none of the triage decision pipeline.
 _ALLOWED = {
-    "app.schemas", "app.case_store", "app.disease_classifier", "app.disease_kb",
-    "app.agent1_extraction", "app.routing.demo_facilities",
+    "app.schemas", "app.case_store", "app.disease_kb", "app.routing.demo_facilities",
     # tool seams (2026-11-13): the facility network + service vocabulary for the
     # capacity tool, and the messaging interface for the notify tool. Neither
     # imports the triage decision core.
-    "app.routing.facility_db", "app.routing.router", "app.integrations.messaging",
+    "app.routing.facility_db", "app.routing.router", "app.routing.schemas", "app.integrations.messaging",
 }
-_FORBIDDEN_CORE = "app.rules_engine"
+# The decision logic (paper §4.5: the surveillance agent depends on none of it).
+# Checked TRANSITIVELY, lazy imports included (2026-11-23): the earlier direct-
+# only check passed while Agent 2 reached it through app.agent1_extraction.
+_FORBIDDEN_CORE = {
+    "app.rules_engine", "app.disease_classifier", "app.agent1_extraction", "app.disambiguation",
+    "app.followup_policy", "app.followup_question_selector", "app.negation",
+}
 
 
 def _app_imports(path: Path) -> set[str]:
@@ -44,15 +49,26 @@ def _app_imports(path: Path) -> set[str]:
     return {m for m in mods if m.startswith("app.")}
 
 
+def _module_file(mod: str) -> Path:
+    path = _APP.parent / Path(*mod.split("."))
+    return path.with_suffix(".py") if path.with_suffix(".py").exists() else path / "__init__.py"
+
+
 def _surveillance_imports() -> set[str]:
-    out: set[str] = set()
-    for f in sorted((_APP / "surveillance").glob("*.py")):
-        out |= _app_imports(f)
-    return {m for m in out if not m.startswith("app.surveillance")}
+    """Every app module Agent 2 can reach, following imports transitively."""
+    seen: set[str] = set()
+    todo = [f"app.surveillance.{f.stem}" for f in sorted((_APP / "surveillance").glob("*.py"))]
+    while todo:
+        mod = todo.pop()
+        if mod in seen or not _module_file(mod).exists():
+            continue
+        seen.add(mod)
+        todo += _app_imports(_module_file(mod))
+    return {m for m in seen if not m.startswith("app.surveillance")}
 
 
 def test_agent2_never_imports_the_triage_decision_core():
-    assert _FORBIDDEN_CORE not in _surveillance_imports()
+    assert not _FORBIDDEN_CORE & _surveillance_imports()
 
 
 def test_agent2_only_depends_on_declared_seams():

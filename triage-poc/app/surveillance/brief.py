@@ -9,10 +9,15 @@ does not change the detection or the recommendation.
 """
 from __future__ import annotations
 
-from typing import Optional
+import logging
+from typing import Any, Optional
 
-from app.agent1_extraction import BackendUnavailable, LLMBackend
 from app.surveillance.schemas import AlertLevel, OutbreakSignal
+
+# `backend` is any object with generate_text(system, user) -> str (e.g. the
+# triage app's LLM backends). Typed loosely on purpose: importing the backend
+# classes would pull in the decision logic this agent must not depend on.
+LLMBackend = Any
 
 SURVEILLANCE_BRIEF_SYSTEM_PROMPT = (
     "You are a public-health surveillance assistant writing for a district "
@@ -71,5 +76,6 @@ def generate_brief(
     try:
         return backend.generate_text(SURVEILLANCE_BRIEF_SYSTEM_PROMPT,
                                      _build_prompt(signal, level, action, facts))
-    except BackendUnavailable:
+    except Exception as exc:  # noqa: BLE001 - any failure gets the template brief
+        logging.getLogger("triage.surveillance").warning("brief fell back to the template: %s", exc)
         return _fallback_brief(signal, level, action, facts)

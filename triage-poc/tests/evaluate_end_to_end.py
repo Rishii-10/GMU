@@ -39,7 +39,7 @@ HOW THE TEXT IS PRODUCED (no simulation, nothing invented) -- TWO MODES
     the vocabulary.
 
     LAY is the mode to quote. Its sample is smaller (the fixture covers 34 of
-    131 tokens, so ~50 of 304 profiles are fully coverable) and that limit is
+    131 tokens, so only part of the 304 profiles is fully coverable) and that limit is
     reported alongside the number rather than hidden.
 
 Needs a running Ollama (llama3.2:3b) and FAISS. Skipped automatically when

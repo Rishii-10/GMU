@@ -53,7 +53,7 @@ def detect_outbreaks(
     """Return baseline-deviation signals, strongest first. A signal requires
     BOTH a current-week count >= min_count AND a standardized deviation
     >= min_score, so routine fluctuation and tiny numbers are ignored."""
-    now = now or datetime.now(tz=cases[0].recorded_at.tzinfo) if cases else datetime.now()
+    now = now or (datetime.now(tz=cases[0].recorded_at.tzinfo) if cases else datetime.now())
     grid = counts_by_week(cases, now)
     label = f"week_of_{now.date().isoformat()}"
     signals: list[OutbreakSignal] = []

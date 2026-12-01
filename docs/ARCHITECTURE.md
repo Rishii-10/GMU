@@ -1,5 +1,7 @@
 # Architecture Overview
 
+> **Outdated (2026-11-23):** parts of this document no longer match the code. The current, verified description is [`CODEBASE_CONTEXT.md`](../CODEBASE_CONTEXT.md) at the repo root.
+
 ## Purpose
 
 This repository is a proof-of-concept triage pipeline for rural health messaging. It takes raw patient or caregiver text, extracts structured clinical information, applies an auditable rules engine, and produces a triage classification.

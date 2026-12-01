@@ -15,10 +15,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -26,10 +27,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -159,10 +161,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -181,10 +184,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -236,10 +240,12 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ]
   },
   {
@@ -247,10 +253,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -269,10 +276,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -291,10 +299,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -336,10 +345,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -435,10 +445,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -482,10 +493,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -559,10 +571,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -625,10 +638,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -680,10 +694,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -812,10 +827,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -977,10 +993,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -988,10 +1005,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -999,10 +1017,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {
@@ -1032,10 +1051,11 @@
     "true_band": "EMERGENCY",
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ]
   },
   {

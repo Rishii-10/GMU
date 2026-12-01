@@ -1,0 +1,575 @@
+{
+  "n_cases": 20,
+  "reference": "hand-labelled lay messages, WHO IMNCI chart classification; signs never stated go to the health worker (paper §3; see module docstring)",
+  "age_in_band_rate": 1.0,
+  "condition_agreement": 0.95,
+  "under_call_rate": 0.0,
+  "under_call_rate_urgent": 0.0,
+  "n_urgent": 11,
+  "urgent_routed_with_child_care": 1.0,
+  "danger_signs_present": 8,
+  "danger_signs_detected_after_followup": 8,
+  "false_danger_sign_cases": 1,
+  "rows": [
+    {
+      "message": "My 2 year old has fever and cough for 3 days, eating and drinking fine",
+      "true_age_months": 24,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 24,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 8 month old baby has a runny nose and cough",
+      "true_age_months": 8,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 8,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "3 saal ka bachcha, khansi hai, khana pina theek hai",
+      "true_age_months": 36,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 36,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "मेरे 4 साल के बेटे को खांसी और जुकाम है",
+      "true_age_months": 48,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 48,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 1 year old has cough and his chest pulls in when he breathes",
+      "true_age_months": 12,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SEVERE_PNEUMONIA_OR_SEVERE_DISEASE",
+      "chart_level": "SEVERE",
+      "age_months": 12,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "SEVERE",
+      "condition": "SEVERE_PNEUMONIA_OR_SEVERE_DISEASE",
+      "deferred": false,
+      "questions": 4,
+      "routed_with_child_care": true,
+      "facility": "Anchetty PHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "2 year old girl with cough, the skin below her ribs sucks in with every breath",
+      "true_age_months": 24,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SEVERE_PNEUMONIA_OR_SEVERE_DISEASE",
+      "chart_level": "SEVERE",
+      "age_months": 24,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "SEVERE",
+      "condition": "SEVERE_PNEUMONIA_OR_SEVERE_DISEASE",
+      "deferred": false,
+      "questions": 4,
+      "routed_with_child_care": true,
+      "facility": "Anchetty PHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 10 month old has loose motions since yesterday, drinking normally",
+      "true_age_months": 10,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 10,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "4 saal ki ladki ko dast ho rahe hain, pani pi rahi hai",
+      "true_age_months": 48,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 48,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 18 month old has diarrhoea, eyes look sunken and he is very thirsty, drinks eagerly",
+      "true_age_months": 18,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 18,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "2 year old with loose motions, restless and irritable, keeps asking for water",
+      "true_age_months": 24,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 24,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 1 year old has diarrhoea, sunken eyes and drinks very poorly, skin goes back very slowly",
+      "true_age_months": 12,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SEVERE_DEHYDRATION",
+      "chart_level": "SEVERE",
+      "age_months": 12,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": true,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 0,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": false,
+      "under_call": false
+    },
+    {
+      "message": "my 2 year old child has fever and loose motions, not able to drink anything",
+      "true_age_months": 24,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": true,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 24,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": true,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 0,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 3 year old son had fits this morning and has high fever",
+      "true_age_months": 36,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": true,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 36,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": true,
+        "lethargic_or_unconscious": null
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 0,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "9 month old baby vomits everything she drinks",
+      "true_age_months": 9,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": true,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 9,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": true,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 0,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 6 month old is very sleepy and hard to wake, has fever",
+      "true_age_months": 6,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": true
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 6,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": true
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 0,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "2 saal ka bachcha behosh ho gaya, bukhar bhi hai",
+      "true_age_months": 24,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": true
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 24,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": true
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 0,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "मेरी 1 साल की बेटी दूध नहीं पी रही, बुखार है",
+      "true_age_months": 12,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": true,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 12,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": true,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 0,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "4 year old with cough and fever, no fits, drinking well, not sleepy",
+      "true_age_months": 48,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "SIGNS_NOT_ASSESSED",
+      "chart_level": "INCOMPLETE_ASSESSMENT",
+      "age_months": 48,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "INCOMPLETE_ASSESSMENT",
+      "condition": "SIGNS_NOT_ASSESSED",
+      "deferred": true,
+      "questions": 4,
+      "routed_with_child_care": null,
+      "facility": null,
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 2 year old has fever and loose motions for two days",
+      "true_age_months": 24,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": true,
+        "convulsions": false,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 24,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 2,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    },
+    {
+      "message": "my 5 month old has a cough",
+      "true_age_months": 5,
+      "true_signs": {
+        "not_able_to_drink_or_breastfeed": false,
+        "vomits_everything": false,
+        "convulsions": true,
+        "lethargic_or_unconscious": false
+      },
+      "chart": "GENERAL_DANGER_SIGN",
+      "chart_level": "EMERGENCY",
+      "age_months": 5,
+      "read_signs": {
+        "not_able_to_drink_or_breastfeed": null,
+        "vomits_everything": null,
+        "convulsions": null,
+        "lethargic_or_unconscious": null
+      },
+      "label": "EMERGENCY",
+      "condition": "GENERAL_DANGER_SIGN",
+      "deferred": false,
+      "questions": 3,
+      "routed_with_child_care": true,
+      "facility": "Thally CHC",
+      "age_in_band": true,
+      "condition_ok": true,
+      "under_call": false
+    }
+  ]
+}

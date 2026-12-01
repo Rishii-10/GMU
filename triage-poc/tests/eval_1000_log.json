@@ -218,10 +218,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -461,10 +462,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -573,10 +575,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -744,10 +747,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1051,10 +1055,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1072,10 +1077,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1136,10 +1142,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1229,10 +1236,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1515,10 +1523,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1653,10 +1662,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1823,10 +1833,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -1895,10 +1906,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2275,10 +2287,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2296,10 +2309,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2529,10 +2543,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2549,10 +2564,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2570,10 +2586,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2659,10 +2676,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2794,10 +2813,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2886,10 +2906,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -2906,10 +2927,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3163,10 +3185,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3183,10 +3207,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3248,10 +3274,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3392,10 +3419,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3463,10 +3491,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3483,10 +3513,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3503,10 +3535,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3576,10 +3609,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3871,10 +3905,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -3957,10 +3992,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4040,10 +4076,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4151,10 +4188,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4317,10 +4356,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4460,10 +4500,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4648,10 +4689,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4669,10 +4711,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4689,10 +4732,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4753,10 +4797,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4944,10 +4990,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -4965,10 +5012,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -5045,10 +5093,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -5234,10 +5283,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -5628,10 +5678,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -5861,10 +5912,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -6275,10 +6327,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -6539,10 +6592,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -6697,10 +6751,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -6717,10 +6773,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7038,10 +7095,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7245,10 +7303,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7359,10 +7418,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7400,10 +7460,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7469,10 +7530,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7560,10 +7622,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7601,10 +7665,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7645,10 +7710,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -7938,10 +8004,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8030,10 +8097,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8198,10 +8266,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8267,10 +8336,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8465,10 +8535,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8485,10 +8556,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8535,10 +8607,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8589,10 +8662,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -8843,10 +8917,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -9101,10 +9176,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -9173,10 +9249,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -9455,10 +9532,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -9502,10 +9580,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -9545,10 +9624,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -9589,10 +9670,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10028,10 +10110,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10048,10 +10131,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10126,10 +10210,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10240,10 +10326,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10332,10 +10419,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10353,10 +10441,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10629,10 +10718,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10802,10 +10892,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10942,10 +11033,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -10963,10 +11055,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -11345,10 +11438,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -11450,10 +11544,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -11471,10 +11566,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -11566,10 +11662,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -11826,10 +11923,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -12252,10 +12350,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -12577,10 +12676,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -12719,10 +12819,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -12860,10 +12961,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -12905,10 +13007,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -12951,10 +13054,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -13074,10 +13179,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -13240,10 +13346,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -13502,10 +13609,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -13680,10 +13788,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -13980,10 +14089,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14177,10 +14287,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14293,10 +14404,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14314,10 +14426,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14401,10 +14515,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14537,10 +14652,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14650,10 +14767,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14671,10 +14789,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14837,10 +14956,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14879,10 +15000,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14899,10 +15021,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -14943,10 +15066,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -15015,10 +15139,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -15140,10 +15265,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -15161,10 +15287,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -15233,10 +15360,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -15527,10 +15655,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -15631,10 +15760,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -15980,10 +16110,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -16115,10 +16246,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -16352,10 +16484,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -16516,10 +16649,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -16609,10 +16743,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -16870,10 +17005,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -16915,10 +17051,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -16936,10 +17073,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -17150,10 +17289,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -17281,10 +17421,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -17469,10 +17610,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -17617,10 +17759,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -17885,10 +18028,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -18043,10 +18187,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -18278,10 +18423,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -18371,10 +18517,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -18455,10 +18602,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -18523,10 +18671,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -18761,10 +18910,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -18994,10 +19145,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19302,10 +19454,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19322,10 +19476,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19399,10 +19554,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19518,10 +19674,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19579,10 +19736,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19726,10 +19884,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19747,10 +19906,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19878,10 +20038,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -19924,10 +20085,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -20034,10 +20196,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -20289,10 +20453,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -20354,10 +20519,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -20375,10 +20541,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -20416,10 +20583,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -20956,10 +21124,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -21117,10 +21287,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -21412,10 +21583,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -21726,10 +21898,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -21832,10 +22005,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -21946,10 +22120,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -21989,10 +22164,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -22271,10 +22447,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -22435,10 +22612,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -22478,10 +22656,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -22498,10 +22677,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -22760,10 +22940,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -22965,10 +23146,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -23010,10 +23192,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -23266,10 +23449,11 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 2,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,
@@ -23378,10 +23562,12 @@
     "pred_disease": "Heart attack",
     "pred_band": "EMERGENCY",
     "label": "EMERGENCY",
-    "decision": "CONFIDENT",
-    "set_size": 1,
+    "decision": "UNCERTAIN",
+    "set_size": 3,
     "prediction_set": [
-      "Heart attack"
+      "Heart attack",
+      "Pneumonia",
+      "Tuberculosis"
     ],
     "ahp_band": null,
     "ahp_score": null,

@@ -1,5 +1,7 @@
 # Agent 1 — Multilingual Symptom Parsing & Extraction
 
+> **Outdated (2026-11-23):** parts of this document no longer match the code. The current, verified description is [`CODEBASE_CONTEXT.md`](../CODEBASE_CONTEXT.md) at the repo root.
+
 ## Status: Follow-up loop, FAISS disambiguation, and fallback wiring all implemented and tested
 
 Agent 1 handles unstructured, multilingual patient-reported symptom text and

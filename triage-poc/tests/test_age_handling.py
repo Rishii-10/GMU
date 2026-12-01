@@ -278,7 +278,7 @@ class _ReplayBackend(LLMBackend):
 B3_TABLE = [
     ("she is 6 months old and has a fever",        6,    "infant",  6,   False),
     ("my son is 2 years old with a bad cough",     24,   "child",   24,  False),
-    ("patient is about 70 years old, chest pain",  None, "elderly", None, False),
+    ("patient is about 70 years old, chest pain",  None, "elderly", 840, False),  # stated age wins (2026-11-23)
     ("grandmother, maybe 65, difficulty breathing",None, "elderly", None, False),
     ("aged one and a half years, fever",           18,   "infant",  18,  False),
     ("child is 18 months, loose motions",          18,   "child",   18,  False),

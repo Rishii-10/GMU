@@ -128,7 +128,7 @@ def generate_doctor_report(
     prompt = _build_report_prompt(case, classification, dispatch)
     try:
         return backend.generate_text(REPORT_SYSTEM_PROMPT, prompt)
-    except BackendUnavailable:
+    except Exception:  # noqa: BLE001 - any failure gets the plain report, never no report
         return _fallback_report(case, classification, dispatch)
 
 

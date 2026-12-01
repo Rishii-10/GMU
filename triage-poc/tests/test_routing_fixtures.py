@@ -88,9 +88,10 @@ def test_all_villages_resolve_to_some_routing_decision(db):
         assert result.reasoning
 
 
-def test_reduced_radius_can_produce_no_facility_found(db):
-    # A very small radius from a village far from any facility should
-    # honestly report no_facility_found rather than picking something
-    # outside the requested radius.
+def test_reduced_radius_widens_rather_than_leave_an_emergency_unrouted(db):
+    # Paper §4.4: an urgent case is never left unrouted while a facility
+    # exists. A radius with nothing eligible in it widens (2026-11-23); the
+    # honest no_facility_found case is beyond the widest radius
+    # (tests/test_routing_hardening.py).
     result = route(ClassificationLabel.EMERGENCY, "Bannerghatta", db, at=DAY, radius_km=0.5)
-    assert result.no_facility_found is True
+    assert result.no_facility_found is False and result.radius_km_used == 120.0

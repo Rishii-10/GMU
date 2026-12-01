@@ -34,8 +34,8 @@ construction time.
 
 VOCABULARY SOURCE -- decision, stated explicitly
 --------------------------------------------------
-No disease/symptom CSV exists anywhere in this repo (checked: no `*.csv`
-file anywhere in the tree), and none is referenced by ARCHITECTURE.md.
+(Historical, written before data/*.csv existed: at the time no disease/symptom
+CSV was in the tree. The dataset index below now reads data/disease_symptoms.csv.)
 
 AGENT1_README.md *describes* a `disambiguation.py` already existing with a
 `FAISSDisambiguator` "correctly shaped and wired in, but stubbed with
@@ -98,6 +98,7 @@ constraint the Implementation Plan already flags for local Ollama).
 """
 from __future__ import annotations
 
+import re
 from abc import ABC, abstractmethod
 from typing import Optional
 
@@ -302,6 +303,67 @@ def _build_dataset_vocabulary(kb: Optional["DiseaseKB"] = None) -> list[tuple[st
 # hand-edited independently of that computation.
 DEFAULT_DATASET_CONFIDENCE_THRESHOLD = 0.45
 
+# Dataset tokens whose meaning rests on one specific concept that the
+# embedding model does not keep apart from everyday phrasing: such a token is
+# accepted only when the phrase itself names that concept. Without this,
+# "not able to drink" (a WHO danger sign) scores 0.540 and "unable to drink"
+# 0.541 against "history of alcohol consumption", above the 0.45 threshold.
+# Applied in match_dataset_symptom() only, so raw_dataset_top1() and the
+# threshold calibration that uses it are unchanged.
+_DATASET_TOKEN_REQUIRED_CUE: dict[str, re.Pattern] = {
+    "history_of_alcohol_consumption": re.compile(
+        r"alcohol|liquor|drinker"
+        r"|(?<![a-z])(?:beer|wine|whiske?y|brandy|rum|vodka|toddy|arrack|daa?ru|shara+b)(?![a-z])"
+        r"|शराब|दारू|मदिरा",
+        re.IGNORECASE,
+    ),
+    # measured: "drinks a lot of water" -> watering_from_eyes 0.589
+    "watering_from_eyes": re.compile(r"eye|tear|aankh|ankh|aansu|आंख|आँख|आंसू|आँसू", re.IGNORECASE),
+    # measured: "sleepy" / "drowsy" -> restlessness (the opposite meaning)
+    "restlessness": re.compile(r"restless|agitat|fidget|bechain|ghabra|बेचैन|घबरा", re.IGNORECASE),
+    # measured: "sharab peeta hai" -> muscle_pain
+    "muscle_pain": re.compile(r"muscle|body|badan|ang|ache|pain|dard|myalg|मांसपेशी|बदन|शरीर|दर्द", re.IGNORECASE),
+}
+
+
+# WHO danger signs said in plain words (English / Hinglish / Hindi). They are
+# recorded in the case's danger-sign fields (agent1_extraction's danger-sign
+# scan), so the dataset matcher must not turn them into an unrelated symptom:
+# measured, "fits" -> vomiting, "convulsions" -> dizziness, "not feeding" ->
+# excessive_hunger, "very sleepy" -> restlessness, "unconscious" ->
+# breathlessness. "vomits everything" is kept out of the matcher guard because
+# vomiting is also a true symptom.
+DANGER_SIGN_PHRASES: dict[str, re.Pattern] = {
+    "not_able_to_drink_or_breastfeed": re.compile(
+        r"\b(?:not|unable|can'?t|cannot|could\s*n'?t|won'?t|refus\w*)\s+(?:able\s+to\s+|to\s+)?"
+        r"(?:drink|feed|breast\s*-?\s*feed)\w*|\bnot\s+(?:drinking|feeding|breast\s*-?\s*feeding)\b"
+        r"|\bdoodh\s+nahi\s+pee",
+        re.IGNORECASE),
+    "vomits_everything": re.compile(r"\b(?:vomit\w*|throw\w*\s+up)\s+everything\b|\bsab\s*kuch\s+ulti", re.IGNORECASE),
+    "convulsions": re.compile(
+        r"\bfits\b|\b(?:had|has|have|having|got|gets?)\s+(?:a\s+)?fit\b|\bseizures?\b|\bconvuls\w*|\bjhatk\w*"
+        r"|\bmirgi\b|मिर्गी",  # not "daura" alone: "khansi ka daura" is a coughing fit
+        re.IGNORECASE),
+    "lethargic_or_unconscious": re.compile(
+        r"\bunconscious\b|\bbehosh\b|बेहोश|\bhard\s+to\s+wake\b|\bnot\s+waking\b|\blethargic\b"
+        r"|\b(?:very|too|unusually|extremely|abnormally)\s+(?:sleepy|drowsy)\b",
+        re.IGNORECASE),
+}
+
+# A phrase that is only a number or an age ("40", "35 saal", "40 years old")
+# is not a symptom: measured, "40" -> fatigue, "40 years" -> family_history.
+_AGE_OR_NUMBER_ONLY = re.compile(
+    r"[\d\s.,/-]*(?:(?:years?|yrs?|yo|y/o|saal|sal|months?|mahine|mahina|weeks?|hafte|days?|din)(?:\s+old)?)?[\s.,]*",
+    re.IGNORECASE,
+)
+
+
+def _not_a_dataset_symptom(phrase: str) -> bool:
+    text = (phrase or "").strip()
+    if _AGE_OR_NUMBER_ONLY.fullmatch(text):
+        return True
+    return any(p.search(text) for f, p in DANGER_SIGN_PHRASES.items() if f != "vomits_everything")
+
 
 class FAISSDisambiguator(Disambiguator):
     """Real implementation: embeds VOCABULARY once at construction into a
@@ -437,10 +499,17 @@ class FAISSDisambiguator(Disambiguator):
         score is still reported, distinguishing "tried and found nothing
         good enough" from "never tried."
         """
+        if _not_a_dataset_symptom(symptom_text):
+            return DisambiguationResult(original_text=symptom_text, matched_category=None, confidence=None)
         token, top_score = self.raw_dataset_top1(symptom_text)
         if token is None or top_score is None:
             return DisambiguationResult(original_text=symptom_text, matched_category=None, confidence=top_score)
         if top_score < self.dataset_confidence_threshold:
+            return DisambiguationResult(original_text=symptom_text, matched_category=None, confidence=top_score)
+        cue = _DATASET_TOKEN_REQUIRED_CUE.get(token)
+        if cue is not None and not cue.search(symptom_text):
+            # Close in embedding space but the phrase never names the concept
+            # (e.g. "not able to drink" vs alcohol history): no match.
             return DisambiguationResult(original_text=symptom_text, matched_category=None, confidence=top_score)
         return DisambiguationResult(original_text=symptom_text, matched_category=token, confidence=top_score)
 

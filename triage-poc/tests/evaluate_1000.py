@@ -126,7 +126,7 @@ def run_evaluation():
     for i, (true_disease, true_band, tokens) in enumerate(cases, 1):
         if i % 100 == 0:
             print(f"  ... evaluated {i}/1000", flush=True)
-        cp = clf.classify_with_cp(tokens, alpha=0.05)
+        cp = clf.classify_with_cp(tokens)  # shipped alpha (DEFAULT_CP_ALPHA = 0.10)
         case = ExtractedCase(
             raw_symptom_text=" ".join(tokens),
             age_months=EVAL_AGE_MONTHS,
